@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "Arena do Córrego Rico",
+    "slug": "arena-do-corrego-rico",
+    "version": "0.7.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic"
+  }
+}

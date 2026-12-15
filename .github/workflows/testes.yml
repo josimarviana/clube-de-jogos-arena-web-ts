@@ -1,0 +1,23 @@
+name: testes
+on: [push, pull_request]
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            mobile/package-lock.json
+      - run: npm ci
+      - name: O app de celular instala
+        run: cd mobile && npm ci
+      - name: O Chromium das aulas 2 e 3
+        run: npx playwright install --with-deps chromium
+      - name: Os tipos conferem no modo estrito
+        run: npm run tipos && (cd mobile && npm run tipos)
+      - name: As aulas marcadas em aulas-feitas.txt passam (as outras só aparecem no quadro)
+        run: node tests/confere-aulas.mjs

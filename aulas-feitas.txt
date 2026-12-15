@@ -1,0 +1,3 @@
+# Uma aula por linha, quando ela estiver pronta: o CI passa a exigir que os testes dela passem.
+# Exemplo:
+# 01

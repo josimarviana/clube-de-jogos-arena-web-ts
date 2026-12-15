@@ -1,0 +1,9 @@
+node_modules/
+cobertura/
+dist/
+.vite/
+mobile/.expo/
+mobile/node_modules/
+test-results/
+*.log
+.DS_Store

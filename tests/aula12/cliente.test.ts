@@ -1,0 +1,102 @@
+// Aula 12: o cliente HTTP. Token só na memória, 401 encerra a sessão, erro vira ErroDaArena.
+import { describe, expect, it, vi } from "vitest";
+import { ClienteArena, ErroDaArena } from "../../app/src/rede/cliente.ts";
+import { fetchFalso, problema, type Pedido } from "../apoio/servidor-falso.ts";
+
+const BASE = "http://arena.teste/api/v1";
+const partida = { id: "p1", jogo: "damas", assentos: [], situacao: { terminou: false, vencedores: [] }, numero: 0,
+  estado: { jogo: "damas", tabuleiro: [], vez: 0 } };
+
+function arena(extra: (p: Pedido) => { status: number; corpo?: unknown } | undefined = () => undefined) {
+  return fetchFalso(p => {
+    const r = extra(p);
+    if (r) return r;
+    if (p.metodo === "POST" && p.caminho === "/api/v1/sessoes") {
+      const { apelido, senha } = p.corpo as { apelido: string; senha: string };
+      return apelido === "ana" && senha === "senha-boa-123" ? { status: 200, corpo: { token: "tok-ana", expira: "2026-12-31T00:00:00Z" } }
+        : problema(401, "/erros/credenciais", "Apelido ou senha não conferem");
+    }
+    if (p.cabecalhos.get("authorization") !== "Bearer tok-ana") return problema(401, "/erros/sem-sessao", "Entre de novo");
+    if (p.caminho === "/api/v1/jogadores/eu") return { status: 200, corpo: { apelido: "ana", papel: "jogador", elo: {} } };
+    if (p.caminho.startsWith("/api/v1/partidas?")) return { status: 200, corpo: [partida] };
+    if (p.caminho === "/api/v1/partidas/p1" && p.metodo === "GET") return { status: 200, corpo: partida };
+    if (p.caminho === "/api/v1/partidas/p1/lances") return { status: 201, corpo: { jogo: "damas", de: 22, para: 18, texto: "22-18" } };
+    if (p.caminho === "/api/v1/partidas/zz") return problema(404, "/erros/partida-inexistente", "Partida não encontrada");
+    return problema(500, "/erros/interno", "?");
+  });
+}
+
+describe("entrar", () => {
+  it("guarda o token e manda Authorization nos pedidos seguintes", async () => {
+    const s = arena();
+    const c = new ClienteArena(BASE, { fetch: s.fetch });
+    expect(c.entrou).toBe(false);
+    await c.entrar("ana", "senha-boa-123");
+    expect(c.entrou).toBe(true);
+    expect((await c.eu()).apelido).toBe("ana");
+    expect(s.pedidos.at(-1)!.cabecalhos.get("authorization")).toBe("Bearer tok-ana");
+  });
+  it("não guarda o token no localStorage nem no sessionStorage", async () => {
+    const guardar = vi.spyOn(Storage.prototype, "setItem");
+    const c = new ClienteArena(BASE, { fetch: arena().fetch });
+    await c.entrar("ana", "senha-boa-123");
+    expect(guardar).not.toHaveBeenCalled();
+    expect(JSON.stringify({ ...localStorage })).not.toContain("tok-ana");
+    guardar.mockRestore();
+  });
+  it("senha errada rejeita com o problema da Arena", async () => {
+    const c = new ClienteArena(BASE, { fetch: arena().fetch });
+    const erro = await c.entrar("ana", "errada").catch(e => e);
+    expect(erro).toBeInstanceOf(ErroDaArena);
+    expect(erro.problema.status).toBe(401);
+    expect(c.entrou).toBe(false);
+  });
+  it("sair esquece o token", async () => {
+    const c = new ClienteArena(BASE, { fetch: arena().fetch });
+    await c.entrar("ana", "senha-boa-123");
+    c.sair();
+    expect(c.entrou).toBe(false);
+  });
+});
+
+describe("a sessão que expira", () => {
+  it("401 esquece o token e chama aoSairDaSessao", async () => {
+    let expirou = false;
+    const s = arena(p => (expirou && p.caminho === "/api/v1/jogadores/eu" ? problema(401, "/erros/sem-sessao", "Entre de novo") : undefined));
+    const aoSair = vi.fn();
+    const c = new ClienteArena(BASE, { fetch: s.fetch, aoSairDaSessao: aoSair });
+    await c.entrar("ana", "senha-boa-123");
+    expirou = true;
+    await expect(c.eu()).rejects.toBeInstanceOf(ErroDaArena);
+    expect(aoSair).toHaveBeenCalledTimes(1);
+    expect(c.entrou).toBe(false);
+  });
+});
+
+describe("as partidas", () => {
+  it("lista a página pedida", async () => {
+    const s = arena();
+    const c = new ClienteArena(BASE, { fetch: s.fetch });
+    await c.entrar("ana", "senha-boa-123");
+    expect(await c.partidas(2)).toHaveLength(1);
+    expect(s.pedidos.at(-1)!.caminho).toBe("/api/v1/partidas?pagina=2");
+  });
+  it("joga um lance com o número e o lance no corpo", async () => {
+    const s = arena();
+    const c = new ClienteArena(BASE, { fetch: s.fetch });
+    await c.entrar("ana", "senha-boa-123");
+    const l = await c.jogar("p1", { numero: 0, lance: { jogo: "damas", de: 22, para: 18 } });
+    expect(l).toMatchObject({ texto: "22-18" });
+    const ultimo = s.pedidos.at(-1)!;
+    expect(ultimo.metodo).toBe("POST");
+    expect(ultimo.cabecalhos.get("content-type")).toMatch(/application\/json/);
+    expect(ultimo.corpo).toEqual({ numero: 0, lance: { jogo: "damas", de: 22, para: 18 } });
+  });
+  it("partida que não existe vira ErroDaArena com o tipo do problema", async () => {
+    const c = new ClienteArena(BASE, { fetch: arena().fetch });
+    await c.entrar("ana", "senha-boa-123");
+    const erro = await c.partida("zz").catch(e => e);
+    expect(erro).toBeInstanceOf(ErroDaArena);
+    expect(erro.problema.type).toBe("/erros/partida-inexistente");
+  });
+});
