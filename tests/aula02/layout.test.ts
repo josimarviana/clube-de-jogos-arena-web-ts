@@ -30,7 +30,10 @@ test("num celular de 360 px, nada passa da tela", async (t) => {
   const tabela = await p.evaluate(() => {
     const t = document.querySelector("#agenda table");
     const caixa = t?.parentElement;
-    return t && caixa ? { direita: Math.max(t.getBoundingClientRect().right, caixa.getBoundingClientRect().right) } : null;
+    if (!t || !caixa) return null;
+    // Se a caixa rola de lado, conta a borda da caixa; senão, a da própria tabela.
+    const rola = ["auto", "scroll"].includes(getComputedStyle(caixa).overflowX);
+    return { direita: (rola ? caixa : t).getBoundingClientRect().right };
   });
   assert.ok(tabela && tabela.direita <= 360, "a agenda passa da tela; deixe-a rolar dentro de uma caixa ou empilhe as colunas");
 });
