@@ -1,0 +1,12 @@
+// Aula 20: o app de verdade, para o Expo. Aulas 22 a 24: a guarda do celular, a Arena e os avisos.
+import type { ReactNode } from "react";
+
+/**
+ * O app que o Expo abre (veja index.ts). Pegue o endereço da Arena de process.env.EXPO_PUBLIC_ARENA
+ * (aula 27: nada de chave nem senha aqui; só variáveis EXPO_PUBLIC_, que vão no pacote de qualquer jeito).
+ * Aula 23: use conectar() para ter o cliente e o acompanhar, e a TelaDeEntrada antes das partidas.
+ * Aula 22: o AsyncStorage (@react-native-async-storage/async-storage) já tem a forma de uma Guarda.
+ */
+export function AppDeVerdade(): ReactNode {
+  throw new Error("aula 20: escreva aqui");
+}

@@ -39,7 +39,7 @@ afterEach(() => vi.useRealTimers());
 
 function comecar() {
   const recebidos: Evento[] = [];
-  const parar = acompanhar("ws://arena.teste/api/v1", "p1", e => recebidos.push(e),
+  const parar = acompanhar("ws://arena.teste", "p1", e => recebidos.push(e),
     { WebSocket: SocketFalso as unknown as typeof WebSocket, esperaMs: 1000 });
   return { recebidos, parar };
 }
@@ -48,7 +48,7 @@ describe("acompanhar uma partida", () => {
   it("abre o socket no endereço da partida", () => {
     comecar();
     expect(SocketFalso.abertos).toHaveLength(1);
-    expect(SocketFalso.abertos[0]!.url).toBe("ws://arena.teste/api/v1/partidas/p1/eventos");
+    expect(SocketFalso.abertos[0]!.url).toBe("ws://arena.teste/ws/partidas/p1");
   });
   it("entrega cada evento já convertido de JSON", () => {
     const { recebidos } = comecar();
@@ -67,7 +67,7 @@ describe("acompanhar uma partida", () => {
     expect(SocketFalso.abertos).toHaveLength(1);
     await vi.advanceTimersByTimeAsync(1000);
     expect(SocketFalso.abertos).toHaveLength(2);
-    expect(SocketFalso.abertos[1]!.url).toBe("ws://arena.teste/api/v1/partidas/p1/eventos?depois=2");
+    expect(SocketFalso.abertos[1]!.url).toBe("ws://arena.teste/ws/partidas/p1?depois=2");
     const s2 = SocketFalso.abertos[1]!;
     s2.abrir(); s2.mandar(lance(2)); s2.mandar(lance(3));
     expect(recebidos.map(e => e.numero)).toEqual([1, 2, 3]);
@@ -76,7 +76,7 @@ describe("acompanhar uma partida", () => {
     comecar();
     SocketFalso.abertos[0]!.cair();
     await vi.advanceTimersByTimeAsync(1000);
-    expect(SocketFalso.abertos[1]!.url).toBe("ws://arena.teste/api/v1/partidas/p1/eventos");
+    expect(SocketFalso.abertos[1]!.url).toBe("ws://arena.teste/ws/partidas/p1");
   });
   it("parar fecha o socket e não reconecta mais", async () => {
     const { parar } = comecar();

@@ -1,4 +1,4 @@
-// Aula 20: o tabuleiro no celular. Cabe numa tela de 360 pontos.
+// Aula 20: o tabuleiro no celular. Cabe numa tela de 360 pontos. Aula 25: o leitor de tela lê a casa e a peça.
 import type { ReactNode } from "react";
 import type { EstadoDamas, LanceDamas } from "../../contracts/arena.ts";
 
@@ -14,6 +14,8 @@ export interface PropsDoTabuleiro {
  * style com width e height iguais a largura / 8, sem resto.
  * Cada peça é um View com testID="peca-N" dentro da sua casa e accessibilityLabel "peça branca", "dama preta"...
  * Tocar numa peça de quem tem a vez e depois numa casa chama aoLance({ jogo: "damas", de, para }).
+ * Aula 25: cada casa escura tem accessibilityRole="button", accessibilityLabel "casa 22, peça branca" (ou
+ * "casa 18, vazia", "casa 5, dama preta") e accessibilityState={{ selected: true }} na peça escolhida.
  */
 export function TabuleiroNativo(props: PropsDoTabuleiro): ReactNode {
   throw new Error("aula 20: escreva aqui");

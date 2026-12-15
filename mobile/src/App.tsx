@@ -1,10 +1,12 @@
-// Aula 20: o app inteiro, com navegação em pilha (React Navigation).
+// Aula 20: o app inteiro, com navegação em pilha (React Navigation). Aula 23: a partida ao vivo.
 import type { ReactNode } from "react";
-import type { Partida, ResumoDaPartida } from "../../contracts/api.ts";
+import type { Evento, Partida, ResumoDaPartida } from "../../contracts/api.ts";
+import type { ClienteDaTela } from "./TelaDaPartida.tsx";
 
-export interface ClienteDoApp {
+export interface ClienteDoApp extends ClienteDaTela {
   partidas: () => Promise<ResumoDaPartida[]>;
   partida: (id: string) => Promise<Partida>;
+  acompanhar?: (partida: string, aoEvento: (e: Evento) => void) => () => void;   // aula 23
 }
 
 /**
@@ -12,14 +14,10 @@ export interface ClienteDoApp {
  *  - "Partidas": a ListaDePartidas da aula 19 com cliente.partidas;
  *  - "Partida": a partida aberta, com o TabuleiroNativo do tamanho da tela (useWindowDimensions, no máximo 480),
  *    um texto "Sua vez" ou "Vez do adversário" e um botão "Voltar para as partidas".
+ *    Na aula 23, esta tela passa a ser a TelaDaPartida, com cliente.jogar e cliente.acompanhar.
  * Voltar e abrir a mesma partida de novo mostra a partida na hora, sem "Carregando..." e sem pedir ao cliente outra vez:
  * guarde as partidas abertas fora da tela (por exemplo, num Map dentro de um useRef no App).
  */
 export function App(props: { cliente: ClienteDoApp }): ReactNode {
-  throw new Error("aula 20: escreva aqui");
-}
-
-/** O app de verdade, para o Expo. Troque o endereço pelo da sua Arena. */
-export function AppDeVerdade(): ReactNode {
   throw new Error("aula 20: escreva aqui");
 }

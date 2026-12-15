@@ -1,4 +1,4 @@
 import { registerRootComponent } from "expo";
-import { AppDeVerdade } from "./src/App";
+import { AppDeVerdade } from "./src/AppDeVerdade";
 
 registerRootComponent(AppDeVerdade);

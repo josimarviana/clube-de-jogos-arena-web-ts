@@ -10,12 +10,13 @@ A Arena do Córrego Rico já existe no servidor (livro 4). Aqui você escreve a 
 |---|---|
 | `contracts/` | o contrato da Arena: `arena.ts` (lances e estados), `api.ts` (os corpos da API), `openapi.yaml`, `arena.schema.json` e `exemplos/`. Não mude estes arquivos. |
 | `pagina/` | a página do clube em HTML e CSS (aulas 1 a 3) |
-| `app/src/` | o cliente web: placar, contrato, listas, tabuleiro, regras offline, cartas, rede, estado, componentes e a página da partida (aulas 4 a 18) |
+| `app/src/` | o cliente web: placar, contrato, listas, tabuleiro, regras offline, cartas, rede, estado, componentes, a página da partida (aulas 4 a 18), a entrada do site (aula 27) e o torneio (aula 28) |
 | `app/testes/` | os testes que você mesmo escreve na aula 7 |
-| `mobile/` | o app Expo (aulas 19 e 20), com o seu próprio `package.json` |
+| `mobile/` | o app Expo (aulas 19 a 28), com o seu próprio `package.json`: tabuleiro, marcador de truco, guarda no aparelho, partida ao vivo, avisos, acessibilidade, publicação e torneio |
+| `mobile/testes/` | os testes que você mesmo escreve na aula 26 |
 | `tests/aulaNN/` | os testes de cada aula; `tests/apoio/` e `tests/fixtures/` têm o que eles usam |
 
-Os arquivos de `tests/fixtures/` (as posições de damas da aula 9 e a partida da aula 18) foram gerados com o juiz de damas da Arena. Os seus lances legais têm de bater com os dele.
+Os arquivos de `tests/fixtures/` foram gerados com os juízes da Arena: as posições de damas da aula 9 e a partida da aula 18 (juiz de damas), as mãos vistas de cada assento do extra da aula 10 e as partidas de truco do marcador da aula 21 (juiz de baralho). As suas respostas têm de bater com as deles.
 
 ## Como rodar os testes
 
@@ -24,18 +25,19 @@ Você precisa do Node 22.18 ou mais novo.
 ```bash
 npm ci                                    # uma vez
 npm run teste:node                        # aulas 1 a 7 (node:test)
-npm run teste:vitest                      # aulas 8 a 18 (Vitest)
+npm run teste:vitest                      # aulas 8 a 18, 27 e 28 (Vitest)
 npm run tipos                             # o TypeScript no modo estrito
 node tests/confere-aulas.mjs              # o quadro de todas as aulas
 node tests/confere-aulas.mjs 09           # só uma aula
 ```
 
-Para as aulas 19 e 20:
+Para o app de celular (aulas 19 a 28; as aulas 27 e 28 também têm testes no Vitest):
 
 ```bash
 cd mobile
 npm ci
-npm run teste
+npm run teste                             # os testes do curso
+npx jest --testMatch '<rootDir>/testes/**/*.test.{ts,tsx}' --coverage   # os seus (aula 26)
 npx expo start                            # o app no celular, com o Expo Go
 ```
 
@@ -46,7 +48,10 @@ As aulas 2 e 3 abrem a página num Chromium de verdade (Playwright). Sem o naveg
 - Cada arquivo de `app/src/` e `mobile/src/` diz no comentário o que a aula pede: os nomes, os atributos (`data-casa`, `data-carta`...) e as mensagens.
 - As casas das damas seguem a numeração do livro 1: casa = linha × 4 + (coluna ÷ 2, sem resto) + 1, com a linha 0 do lado das pretas.
 - O token da Arena fica só na memória (aula 12): nada de `localStorage`.
-- Na aula 13, a reconexão pede `?depois=N`, com o número do último evento recebido.
+- Na aula 13, o ao vivo abre `ws://<servidor>/ws/partidas/{id}` e a reconexão pede `?depois=N`, com o número do último evento recebido.
+- Na aula 22, o celular guarda o marcador com o AsyncStorage (`@react-native-async-storage/async-storage`); os testes usam uma guarda na memória com a mesma forma.
+- Na aula 24, os avisos usam o `expo-notifications`; os testes trocam a notificação por uma função.
+- Na aula 27, o endereço da Arena vem do build: `VITE_ARENA` no site e `EXPO_PUBLIC_ARENA` no celular. Copie `.env.exemplo` para `.env`; o `.env` não vai para o Git.
 
 ## A CI
 

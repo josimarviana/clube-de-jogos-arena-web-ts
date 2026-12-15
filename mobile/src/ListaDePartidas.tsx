@@ -14,6 +14,7 @@ export interface PropsDaLista {
  * Enquanto carrega pela primeira vez: "Carregando...". Lista vazia: "Nenhuma partida por aqui."
  * Se carregar falhar: "Não deu para carregar as partidas." e um botão "Tentar de novo".
  * Puxar para atualizar (refreshing e onRefresh da FlatList) carrega de novo.
+ * Aula 25: as linhas e o botão têm pelo menos 44 de altura (height ou minHeight).
  */
 export function ListaDePartidas(props: PropsDaLista): ReactNode {
   throw new Error("aula 19: escreva aqui");

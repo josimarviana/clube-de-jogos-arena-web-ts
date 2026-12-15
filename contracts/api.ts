@@ -56,3 +56,29 @@ export interface Problema {
   instance?: string;
   lancesLegais?: Lance[];
 }
+
+// Torneios (livro 4, caps. 22, 23 e 32; livro 5, aula 28)
+export type FormatoDoTorneio = "suico" | "eliminatorio";
+export type EstadoDoTorneio = "inscricoes" | "andamento" | "encerrado" | "cancelado";
+
+export interface Torneio {
+  id: string;
+  nome: string;
+  jogo: Jogo;
+  variante?: string | null;
+  formato: FormatoDoTorneio;
+  rodadas?: number | null;           // no suíço; o eliminatório decide sozinho
+  inicio: string;                    // data e hora ISO; as inscrições fecham aqui
+  estado: EstadoDoTorneio;
+  rodadaAtual?: number | null;
+}
+export interface Classificado { posicao: number; apelido: string; escola?: string | null; pontos: number }
+export interface PontosDaEscola { posicao: number; escola: string; pontos: number; jogadores: number }
+export interface DetalheDoTorneio extends Torneio {
+  inscritos: number;
+  classificacao: Classificado[];     // todos os inscritos, do primeiro ao último
+  escolas: PontosDaEscola[];         // quem não disse a escola fica de fora
+  campeao?: string | null;           // só depois de encerrado
+}
+export interface RodadaDoTorneio { numero: number; partidas: ResumoDaPartida[]; folgas: string[] }
+export interface Inscricao { torneio: string; apelido: string }

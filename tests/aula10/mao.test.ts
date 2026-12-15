@@ -1,7 +1,8 @@
 // Aula 10: a mão de cartas com arrastar e soltar.
 import { describe, expect, it, vi } from "vitest";
 import { desenharMao, nomeDaCarta } from "../../app/src/cartas/mao.ts";
-import type { EstadoBaralho } from "../../contracts/arena.ts";
+import type { Carta, EstadoBaralho } from "../../contracts/arena.ts";
+import maos from "../fixtures/baralho-maos.json" with { type: "json" };
 import { exemplos } from "../apoio/exemplos.ts";
 
 const truco = exemplos("EstadoBaralho-01-truco")[0]!.valor as EstadoBaralho;
@@ -90,4 +91,37 @@ describe("arrastar e soltar", () => {
     raiz.querySelector("[data-mesa]")!.dispatchEvent(e);
     expect(e.defaultPrevented).toBe(true);
   });
+});
+
+// Extra (entrega 2): partidas de verdade do juiz de baralho, vistas de cada assento.
+// O que o juiz mandou para um assento nunca mostra as cartas dos outros, e a tela também não.
+
+type VistaDoJuiz = { estado: EstadoBaralho; maosDeTodos: Carta[][] };
+const contar = (nomes: string[]) => nomes.reduce((m, n) => m.set(n, (m.get(n) ?? 0) + 1), new Map<string, number>());
+const publicas = (e: EstadoBaralho) => Object.values(e.mesa ?? {}).flat().filter((c): c is Carta => c !== null).map(nomeDaCarta);
+
+describe("a mão vista de cada assento, em partidas do juiz", () => {
+  it.each((maos as unknown as VistaDoJuiz[]).map((v, i) => [`${v.estado.variante} #${i + 1} (assento ${v.estado.jogador})`, v] as const))(
+    "%s: só as suas cartas aparecem", (_nome, { estado, maosDeTodos }) => {
+      const raiz = document.createElement("div");
+      desenharMao(raiz, estado, () => {});
+      const minhas = estado.mao.map(nomeDaCarta);
+      const naMao = [...raiz.querySelectorAll('[aria-label="Sua mão"] [data-carta]')].map(el => el.getAttribute("data-carta")!);
+      expect(contar(naMao)).toEqual(contar(minhas));
+
+      const visiveis = new Set([...minhas, ...publicas(estado)]);
+      const html = raiz.outerHTML;
+      const json = JSON.stringify(estado);
+      maosDeTodos.forEach((mao, assento) => {
+        if (assento === estado.jogador) return;
+        for (const nome of mao.map(nomeDaCarta).filter(n => !visiveis.has(n))) {
+          const achou = new RegExp(`(^|[^0-9a-z])${nome}($|[^a-z])`).test(html);
+          expect([`assento ${assento}`, nome, achou]).toEqual([`assento ${assento}`, nome, false]);
+          const [valor, naipe] = nome.split("-");
+          expect([`o juiz mandou ${nome}`, json.includes(`{"valor":${valor},"naipe":"${naipe}"}`)]).toEqual([`o juiz mandou ${nome}`, false]);
+        }
+      });
+      const versos = raiz.querySelectorAll("[data-verso]").length;
+      expect(versos).toBe(Object.values(estado.cartasDosOutros).reduce((a, b) => a + b, 0));
+    });
 });

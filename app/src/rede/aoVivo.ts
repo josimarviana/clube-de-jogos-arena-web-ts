@@ -7,7 +7,8 @@ export interface OpcoesAoVivo {
 }
 
 /**
- * Abre um WebSocket em `${url}/partidas/${partida}/eventos` e chama aoEvento com cada evento (JSON).
+ * Abre um WebSocket em `${url}/ws/partidas/${partida}` (url é o endereço da Arena com ws:// ou wss://, como
+ * "wss://arena.exemplo") e chama aoEvento com cada evento (JSON).
  * Se a conexão cair sem você ter pedido, espere esperaMs e reconecte com ?depois=N, sendo N o numero
  * do último evento recebido, para não perder nem repetir nada. Ignore evento com numero já visto.
  * Devolve uma função que para de acompanhar (fecha e não reconecta mais).
