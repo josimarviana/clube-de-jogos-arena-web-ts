@@ -16,7 +16,9 @@ export async function abrirNoNavegador(largura: number, altura = 800): Promise<P
     }
   }
   if (navegador === null) return null;
-  const pagina = await navegador.newPage({ viewport: { width: largura, height: altura } });
+  // Um contexto por página: o axe precisa dele (browser.newPage não serve).
+  const contexto = await navegador.newContext({ viewport: { width: largura, height: altura } });
+  const pagina = await contexto.newPage();
   await pagina.goto(pathToFileURL(PASTA_DA_PAGINA + "index.html").href);
   return pagina;
 }
