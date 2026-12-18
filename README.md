@@ -1,6 +1,6 @@
 # Clube de Jogos: a Arena na tela (TypeScript, React e Expo)
 
-Repositório do livro **Web e Mobile com TypeScript: a Arena na tela**, da série Clube de Jogos do Córrego Rico, de Josimar Viana Silva. O livro e as aulas estão em <https://aulas.appdahora.com.br>.
+Repositório do livro **Web e Mobile com TypeScript: a Arena na tela**, da série Clube de Jogos do Córrego Rico, de Josimar Viana Silva. O livro e as aulas estão em <https://cursos.corregorico.com.br>.
 
 A Arena do Córrego Rico já existe no servidor (livro 4). Aqui você escreve a parte que o clube vê: a página do clube, o cliente web em React e o app de celular em Expo. Você recebe o contrato, os esqueletos e os testes de cada aula, e escreve o resto aula a aula.
 
