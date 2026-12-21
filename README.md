@@ -43,6 +43,17 @@ npx expo start                            # o app no celular, com o Expo Go
 
 As aulas 2 e 3 abrem a página num Chromium de verdade (Playwright). Sem o navegador instalado, esses testes são pulados e o quadro avisa. Para instalar: `npx playwright install chromium`.
 
+## Ver o que você construiu
+
+Os testes dizem se a aula passou. Para ver o resultado com os próprios olhos:
+
+| Aulas | Como ver |
+|---|---|
+| 1 a 3 | abra `pagina/index.html` no navegador |
+| 8 | `npm run dev` e abra <http://localhost:5173/tabuleiro.html>: o tabuleiro que você escreveu, jogável com o mouse e com o teclado (sem as regras, que entram na aula 9) |
+| 27 e 28 | `npm run dev` e abra <http://localhost:5173>: o cliente web completo, ligado à Arena do livro 4 |
+| 19 em diante | `cd mobile && npx expo start`, e abra no celular com o Expo Go |
+
 ## O que os testes esperam do seu código
 
 - Cada arquivo de `app/src/` e `mobile/src/` diz no comentário o que a aula pede: os nomes, os atributos (`data-casa`, `data-carta`...) e as mensagens.

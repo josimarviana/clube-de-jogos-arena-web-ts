@@ -6,6 +6,10 @@ import type { EstadoDamas, LanceDamas } from "../../../contracts/arena.ts";
  * Desenha o tabuleiro dentro do svg (apague o que houver antes) e escute os cliques:
  * clicar numa peça e depois numa casa vazia chama aoLance com { jogo: "damas", de, para }.
  * Cada casa escura é um <rect data-casa="N">; cada peça é um <circle data-peca="b|p|B|P" data-casa="N">.
+ * A peça escolhida ganha data-escolhida (e aria-pressed="true", se você a fez botão).
+ * Teclado (aula 3): o svg é role="group" com aria-label "Tabuleiro" (se ainda não tiver nome).
+ * As peças de quem tem a vez e as casas escuras vazias têm tabindex="0", role="button" e aria-label
+ * ("peça branca na casa 22", "dama preta na casa 5", "casa 18, vazia"); Enter ou espaço valem um clique.
  */
 export function desenharTabuleiro(svg: SVGSVGElement, estado: EstadoDamas, aoLance: (l: LanceDamas) => void): void {
   throw new Error("aula 8: escreva aqui");

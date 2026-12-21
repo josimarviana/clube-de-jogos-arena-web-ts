@@ -71,7 +71,7 @@ describe("os cliques", () => {
     const svg = novoSvg();
     desenharTabuleiro(svg, inicial, () => {});
     clicar(svg.querySelector('[data-peca][data-casa="22"]'));
-    expect(svg.querySelector('[data-casa="22"][aria-selected="true"], [data-casa="22"][data-escolhida]')).not.toBeNull();
+    expect(svg.querySelector('[data-casa="22"][aria-pressed="true"], [data-casa="22"][data-escolhida]')).not.toBeNull();
   });
   it("clicar numa casa vazia sem ter escolhido peça não faz nada", () => {
     const svg = novoSvg();
@@ -96,5 +96,46 @@ describe("os cliques", () => {
     clicar(svg.querySelector('[data-peca][data-casa="23"]'));
     clicar(svg.querySelector('rect[data-casa="19"]'));
     expect(aoLance).toHaveBeenCalledWith(expect.objectContaining({ de: 23, para: 19 }));
+  });
+});
+
+const tecla = (el: Element | null, key: string) => el!.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+
+describe("o teclado (a aula 3 vale também para o tabuleiro)", () => {
+  it("o tabuleiro é um grupo com nome, e não uma imagem", () => {
+    const svg = novoSvg();
+    desenharTabuleiro(svg, inicial, () => {});
+    expect(svg.getAttribute("role")).toBe("group");
+    expect(svg.getAttribute("aria-label")).toBe("Tabuleiro");
+  });
+  it("as suas peças e as casas vazias recebem o foco; as do adversário, não", () => {
+    const svg = novoSvg();
+    desenharTabuleiro(svg, inicial, () => {});
+    expect(svg.querySelector('[data-peca][data-casa="22"]')?.getAttribute("tabindex")).toBe("0");
+    expect(svg.querySelector('rect[data-casa="18"]')?.getAttribute("tabindex")).toBe("0");
+    expect(svg.querySelector('[data-peca][data-casa="9"]')?.hasAttribute("tabindex")).toBe(false);
+    expect(svg.querySelectorAll('[tabindex="0"]')).toHaveLength(12 + 8);
+  });
+  it("cada parte que recebe o foco diz o que é", () => {
+    const svg = novoSvg();
+    desenharTabuleiro(svg, inicial, () => {});
+    expect(svg.querySelector('[data-peca][data-casa="22"]')?.getAttribute("aria-label")).toBe("peça branca na casa 22");
+    expect(svg.querySelector('rect[data-casa="18"]')?.getAttribute("aria-label")).toBe("casa 18, vazia");
+  });
+  it("Enter na peça de 22 e espaço na casa 18 fazem o lance 22-18", () => {
+    const svg = novoSvg();
+    const aoLance = vi.fn();
+    desenharTabuleiro(svg, inicial, aoLance);
+    tecla(svg.querySelector('[data-peca][data-casa="22"]'), "Enter");
+    tecla(svg.querySelector('rect[data-casa="18"]'), " ");
+    expect(aoLance).toHaveBeenCalledWith(expect.objectContaining({ jogo: "damas", de: 22, para: 18 }));
+  });
+  it("outras teclas não fazem nada", () => {
+    const svg = novoSvg();
+    const aoLance = vi.fn();
+    desenharTabuleiro(svg, inicial, aoLance);
+    tecla(svg.querySelector('[data-peca][data-casa="22"]'), "a");
+    tecla(svg.querySelector('rect[data-casa="18"]'), "Enter");
+    expect(aoLance).not.toHaveBeenCalled();
   });
 });
