@@ -93,6 +93,31 @@ describe("arrastar e soltar", () => {
   });
 });
 
+describe("pelo teclado", () => {
+  it("a carta é um botão, e clicar nela (Enter ou espaço) também joga a carta", () => {
+    const { raiz, aoJogar } = montar();
+    const quatro = raiz.querySelector<HTMLElement>('[data-carta="4-paus"]')!;
+    expect(quatro.tagName).toBe("BUTTON");
+    quatro.click();
+    expect(aoJogar).toHaveBeenCalledWith({ jogo: "baralho", tipo: "jogar", cartas: [{ valor: 4, naipe: "paus" }] });
+    expect(quatro.closest("[data-mesa]")).not.toBeNull();
+  });
+  it("a carta que já está na mesa não se joga de novo", () => {
+    const { raiz, aoJogar } = montar();
+    const sete = raiz.querySelector<HTMLElement>('[data-carta="7-copas"]')!;
+    sete.click();
+    sete.click();
+    arrastar(sete, raiz.querySelector("[data-mesa]")!);
+    expect(aoJogar).toHaveBeenCalledTimes(1);
+  });
+  it("um aviso com aria-live diz a carta jogada", () => {
+    const { raiz } = montar();
+    raiz.querySelector<HTMLElement>('[data-carta="1-espadas"]')!.click();
+    const aviso = raiz.querySelector('[aria-live="polite"]');
+    expect(aviso?.textContent).toMatch(/ás de espadas/i);
+  });
+});
+
 // Extra (entrega 2): partidas de verdade do juiz de baralho, vistas de cada assento.
 // O que o juiz mandou para um assento nunca mostra as cartas dos outros, e a tela também não.
 

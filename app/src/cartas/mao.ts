@@ -9,6 +9,9 @@ import type { Carta, EstadoBaralho, JogadaBaralho } from "../../../contracts/are
  * Soltar uma carta na mesa chama aoJogar({ jogo: "baralho", tipo: "jogar", cartas: [carta] }) e tira a carta da mão.
  * Soltar fora da mesa não joga nada e a carta continua na mão.
  * Use dataTransfer.setData("text/plain", ...) no dragstart e getData no drop.
+ * Pelo teclado: cada carta da mão é um <button>, e o clique (Enter ou espaço) também joga a carta.
+ * A carta que já foi para a mesa não se joga de novo.
+ * Um parágrafo com aria-live="polite" diz a carta jogada ("Você jogou Ás de espadas.").
  */
 export function desenharMao(raiz: HTMLElement, estado: EstadoBaralho, aoJogar: (j: JogadaBaralho) => void): void {
   throw new Error("aula 10: escreva aqui");
