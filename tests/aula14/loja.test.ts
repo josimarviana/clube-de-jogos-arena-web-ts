@@ -73,3 +73,78 @@ describe("a loja", () => {
     expect(aviso).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("a partida que já começou", () => {
+  it("começa do último evento que a partida já tem", () => {
+    const l = criarLoja({ ...partida, numero: 12, ultimoEvento: 15 });
+    l.aplicar(lance(14, "22-18"));
+    l.aplicar(lance(15, "11-15"));
+    expect(l.estado().partida.numero, "contou de novo o que já estava na partida").toBe(12);
+    l.aplicar(lance(16, "24-19"));
+    expect(l.estado().partida.numero).toBe(13);
+    expect(l.estado().lances).toEqual(["24-19"]);
+  });
+  it("o número do evento não é o número do lance", () => {
+    const l = criarLoja(partida);
+    l.aplicar(lance(1, "22-18"));
+    l.aplicar({ tipo: "chat", partida: "p1", numero: 2, assento: 0, texto: "oi" });
+    l.aplicar(lance(3, "11-15"));
+    expect(l.estado().partida.numero).toBe(2);
+  });
+});
+
+describe("o fim e o chat", () => {
+  const fim: Evento = { tipo: "fim", partida: "p1", numero: 1, situacao: { terminou: true, vencedores: [1], motivo: "abandono" } };
+  it("o fim que chega de novo não escreve outra linha", () => {
+    const l = criarLoja(partida);
+    l.aplicar(fim);
+    l.aplicar(fim);
+    expect(l.estado().chat).toEqual([{ de: "Arena", texto: "Fim da partida." }]);
+  });
+  it("depois do fim, o chat continua", () => {
+    const l = criarLoja(partida);
+    l.aplicar(fim);
+    l.aplicar({ tipo: "chat", partida: "p1", numero: 2, assento: 0, texto: "revanche?" });
+    expect(l.estado().chat.at(-1)).toEqual({ de: "ana", texto: "revanche?" });
+  });
+});
+
+describe("quem assina a loja", () => {
+  it("já encontra o estado novo em estado() quando é avisado", () => {
+    const l = criarLoja(partida);
+    const vistos: number[] = [];
+    l.assinar(() => vistos.push(l.estado().lances.length));
+    l.aplicar(lance(1, "22-18"));
+    l.aplicar(lance(2, "11-15"));
+    expect(vistos).toEqual([1, 2]);
+  });
+  it("não é avisado quando nada mudou", () => {
+    const l = criarLoja(partida);
+    l.aplicar(lance(1, "22-18"));
+    const aviso = vi.fn();
+    l.assinar(aviso);
+    l.aplicar(lance(1, "22-18"));
+    l.aplicar({ tipo: "relogio", partida: "p1", numero: 2, relogio: { "0": 60_000, "1": 60_000 } });
+    expect(aviso).not.toHaveBeenCalled();
+  });
+  it("cancelar um aviso não cancela o do outro", () => {
+    const l = criarLoja(partida);
+    const tabuleiro = vi.fn(), chat = vi.fn();
+    const cancelar = l.assinar(tabuleiro);
+    l.assinar(chat);
+    cancelar();
+    l.aplicar(lance(1, "22-18"));
+    expect(tabuleiro).not.toHaveBeenCalled();
+    expect(chat).toHaveBeenCalledTimes(1);
+  });
+  it("o estado guardado antes da mudança continua como era", () => {
+    const l = criarLoja(partida);
+    l.aplicar(lance(1, "22-18"));
+    const antes = l.estado();
+    l.aplicar(lance(2, "11-15"));
+    l.aplicar({ tipo: "chat", partida: "p1", numero: 3, assento: 0, texto: "oi" });
+    expect(antes.lances).toEqual(["22-18"]);
+    expect(antes.chat).toEqual([]);
+    expect(antes.partida.numero).toBe(1);
+  });
+});
