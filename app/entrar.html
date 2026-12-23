@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar na Arena (aula 12)</title>
+  <style>
+    [hidden] { display: none !important; }
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 1rem auto; padding: 0 1rem; }
+    form, .botoes { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
+    label { display: flex; flex-direction: column; gap: .2rem; font-weight: 600; }
+    input { font: inherit; padding: .4rem .5rem; border: 1px solid #334155; border-radius: .4rem; }
+    button { font: inherit; padding: .5rem .9rem; border: 1px solid #334155; border-radius: .5rem; background: #fff; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: progress; }
+    :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+    #aviso { min-height: 1.5rem; font-weight: 600; }
+    #pedidos { font: .85rem ui-monospace, monospace; background: #f1f5f9; padding: .5rem; border-radius: .4rem; min-height: 3rem; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Entrar na Arena</h1>
+  <p>A Arena aqui é de mentira: mora dentro da página, responde em 0,3 s e conhece uma conta só,
+     <code>ana</code> com a senha <code>senha-boa-123</code>. Nenhum pedido sai do navegador.</p>
+  <form id="entrar">
+    <label>Apelido <input name="apelido" autocomplete="username" required></label>
+    <label>Senha <input name="senha" type="password" autocomplete="current-password" required></label>
+    <button>Entrar</button>
+  </form>
+  <section id="partidas" hidden>
+    <h2 id="titulo">Partidas</h2>
+    <ul id="lista"></ul>
+    <div class="botoes">
+      <button id="inexistente">Abrir uma partida que não existe</button>
+      <button id="expira">A sessão expira</button>
+      <button id="sair">Sair</button>
+    </div>
+  </section>
+  <p id="aviso" role="status"></p>
+  <h2>Pedidos que saíram</h2>
+  <div id="pedidos" aria-live="off"></div>
+  <script type="module" src="./src/rede/entrar.ts"></script>
+</body>
+</html>

@@ -52,6 +52,8 @@ Os testes dizem se a aula passou. Para ver o resultado com os próprios olhos:
 | 1 a 3 | abra `pagina/index.html` no navegador |
 | 8 | `npm run dev` e abra <http://localhost:5173/tabuleiro.html>: o tabuleiro que você escreveu, jogável com o mouse e com o teclado (sem as regras, que entram na aula 9) |
 | 10 | `npm run dev` e abra <http://localhost:5173/cartas.html>: a mão de truco do assento 2, com arrastar e soltar e com o teclado |
+| 11 | `npm run dev` e abra <http://localhost:5173/espera.html>: o `while` que congela a página e o `await` que não congela, com uma Arena de mentira |
+| 12 | `npm run dev` e abra <http://localhost:5173/entrar.html>: entrar, ver as partidas e os erros da Arena virando avisos, com uma Arena de mentira dentro da página |
 | 27 e 28 | `npm run dev` e abra <http://localhost:5173>: o cliente web completo, ligado à Arena do livro 4 |
 | 19 em diante | `cd mobile && npx expo start`, e abra no celular com o Expo Go |
 

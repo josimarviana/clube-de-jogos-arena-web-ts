@@ -1,4 +1,6 @@
 // Aula 12: o cliente HTTP. Token só na memória, 401 encerra a sessão, erro vira ErroDaArena.
+// Normais: entrar, listar, jogar, sair. Limites: a barra no fim do endereço, o id com "/", o 401 de quem nem entrou.
+// Inválidos: senha errada, partida que não existe, lance ilegal, erro sem JSON, a rede que cai.
 import { describe, expect, it, vi } from "vitest";
 import { ClienteArena, ErroDaArena } from "../../app/src/rede/cliente.ts";
 import { fetchFalso, problema, type Pedido } from "../apoio/servidor-falso.ts";
@@ -57,6 +59,21 @@ describe("entrar", () => {
     c.sair();
     expect(c.entrou).toBe(false);
   });
+  it("depois de sair, o pedido vai sem Authorization", async () => {
+    const s = arena();
+    const c = new ClienteArena(BASE, { fetch: s.fetch });
+    await c.entrar("ana", "senha-boa-123");
+    c.sair();
+    await c.eu().catch(() => undefined);
+    expect(s.pedidos.at(-1)!.cabecalhos.has("authorization")).toBe(false);
+  });
+  it("o endereço com barra no fim não dobra a barra", async () => {
+    const s = arena();
+    const c = new ClienteArena(BASE + "/", { fetch: s.fetch });
+    await c.entrar("ana", "senha-boa-123");
+    await c.eu();
+    expect(s.pedidos.map(p => p.caminho)).toEqual(["/api/v1/sessoes", "/api/v1/jogadores/eu"]);
+  });
 });
 
 describe("a sessão que expira", () => {
@@ -70,6 +87,12 @@ describe("a sessão que expira", () => {
     await expect(c.eu()).rejects.toBeInstanceOf(ErroDaArena);
     expect(aoSair).toHaveBeenCalledTimes(1);
     expect(c.entrou).toBe(false);
+  });
+  it("a senha errada é 401, mas não encerra sessão nenhuma", async () => {
+    const aoSair = vi.fn();
+    const c = new ClienteArena(BASE, { fetch: arena().fetch, aoSairDaSessao: aoSair });
+    await expect(c.entrar("ana", "errada")).rejects.toBeInstanceOf(ErroDaArena);
+    expect(aoSair).not.toHaveBeenCalled();
   });
 });
 
@@ -98,5 +121,37 @@ describe("as partidas", () => {
     const erro = await c.partida("zz").catch(e => e);
     expect(erro).toBeInstanceOf(ErroDaArena);
     expect(erro.problema.type).toBe("/erros/partida-inexistente");
+  });
+  it("o id vai codificado no caminho", async () => {
+    const s = arena();
+    const c = new ClienteArena(BASE, { fetch: s.fetch });
+    await c.entrar("ana", "senha-boa-123");
+    await c.partida("a/b?c").catch(() => undefined);
+    expect(s.pedidos.at(-1)!.caminho).toBe("/api/v1/partidas/a%2Fb%3Fc");
+  });
+  it("o lance ilegal (422) chega com os lances legais do problema", async () => {
+    const legais = [{ jogo: "damas", de: 21, para: 17 }];
+    const s = arena(p => (p.caminho === "/api/v1/partidas/p1/lances"
+      ? { status: 422, corpo: { type: "/erros/lance-ilegal", title: "Lance ilegal", status: 422, lancesLegais: legais } } : undefined));
+    const c = new ClienteArena(BASE, { fetch: s.fetch });
+    await c.entrar("ana", "senha-boa-123");
+    const erro = await c.jogar("p1", { numero: 0, lance: { jogo: "damas", de: 23, para: 19 } }).catch(e => e);
+    expect(erro).toBeInstanceOf(ErroDaArena);
+    expect(erro.problema).toMatchObject({ status: 422, type: "/erros/lance-ilegal", lancesLegais: legais });
+  });
+});
+
+describe("quando a resposta não é da Arena", () => {
+  it("o erro sem JSON (uma página de erro de outro servidor) vira ErroDaArena com o status", async () => {
+    const f = (async () => new Response("<h1>502 Bad Gateway</h1>", { status: 502, headers: { "content-type": "text/html" } })) as unknown as typeof fetch;
+    const erro = await new ClienteArena(BASE, { fetch: f }).partidas().catch(e => e);
+    expect(erro).toBeInstanceOf(ErroDaArena);
+    expect(erro.problema.status).toBe(502);
+  });
+  it("sem rede, a rejeição continua TypeError, para o mensagemDoErro da aula 11", async () => {
+    const f = (async () => { throw new TypeError("Failed to fetch"); }) as unknown as typeof fetch;
+    const erro = await new ClienteArena(BASE, { fetch: f }).partidas().catch(e => e);
+    expect(erro).toBeInstanceOf(TypeError);
+    expect(erro).not.toBeInstanceOf(ErroDaArena);
   });
 });
