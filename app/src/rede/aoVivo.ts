@@ -4,13 +4,16 @@ import type { Evento } from "../../../contracts/api.ts";
 export interface OpcoesAoVivo {
   WebSocket?: typeof WebSocket;   // os testes passam um falso
   esperaMs?: number;              // quanto esperar antes de reconectar (padrão 1000)
+  depois?: number;                // o último evento que a página já tem (Partida.ultimoEvento); sem ele, a história toda
 }
 
 /**
  * Abre um WebSocket em `${url}/ws/partidas/${partida}` (url é o endereço da Arena com ws:// ou wss://, como
  * "wss://arena.exemplo") e chama aoEvento com cada evento (JSON).
+ * Com opcoes.depois, já abre com ?depois=N e só entrega o que vier depois do N.
  * Se a conexão cair sem você ter pedido, espere esperaMs e reconecte com ?depois=N, sendo N o numero
- * do último evento recebido, para não perder nem repetir nada. Ignore evento com numero já visto.
+ * do último evento recebido, para não perder nem repetir nada. Ignore evento com numero já visto
+ * e mensagem que não é JSON. Uma conexão por vez: o "error" vem junto do "close", e só um deles reconecta.
  * Devolve uma função que para de acompanhar (fecha e não reconecta mais).
  */
 export function acompanhar(url: string, partida: string, aoEvento: (e: Evento) => void, opcoes: OpcoesAoVivo = {}): () => void {

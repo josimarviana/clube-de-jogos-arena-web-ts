@@ -54,6 +54,7 @@ Os testes dizem se a aula passou. Para ver o resultado com os próprios olhos:
 | 10 | `npm run dev` e abra <http://localhost:5173/cartas.html>: a mão de truco do assento 2, com arrastar e soltar e com o teclado |
 | 11 | `npm run dev` e abra <http://localhost:5173/espera.html>: o `while` que congela a página e o `await` que não congela, com uma Arena de mentira |
 | 12 | `npm run dev` e abra <http://localhost:5173/entrar.html>: entrar, ver as partidas e os erros da Arena virando avisos, com uma Arena de mentira dentro da página |
+| 13 | `npm run dev` e abra <http://localhost:5173/ao-vivo.html>: a mesma partida na tela do Bruno e na sua, com a conexão que cai e a Arena que sai do ar, tudo de mentira dentro da página |
 | 27 e 28 | `npm run dev` e abra <http://localhost:5173>: o cliente web completo, ligado à Arena do livro 4 |
 | 19 em diante | `cd mobile && npx expo start`, e abra no celular com o Expo Go |
 
@@ -62,7 +63,7 @@ Os testes dizem se a aula passou. Para ver o resultado com os próprios olhos:
 - Cada arquivo de `app/src/` e `mobile/src/` diz no comentário o que a aula pede: os nomes, os atributos (`data-casa`, `data-carta`...) e as mensagens.
 - As casas das damas seguem a numeração do livro 1: casa = linha × 4 + (coluna ÷ 2, sem resto) + 1, com a linha 0 do lado das pretas.
 - O token da Arena fica só na memória (aula 12): nada de `localStorage`.
-- Na aula 13, o ao vivo abre `ws://<servidor>/ws/partidas/{id}` e a reconexão pede `?depois=N`, com o número do último evento recebido.
+- Na aula 13, o ao vivo abre `ws://<servidor>/ws/partidas/{id}` e a reconexão pede `?depois=N`, com o número do último evento recebido. A página que já buscou a partida passa o `ultimoEvento` dela em `opcoes.depois`.
 - Na aula 22, o celular guarda o marcador com o AsyncStorage (`@react-native-async-storage/async-storage`); os testes usam uma guarda na memória com a mesma forma.
 - Na aula 24, os avisos usam o `expo-notifications`; os testes trocam a notificação por uma função.
 - Na aula 27, o endereço da Arena vem do build: `VITE_ARENA` no site e `EXPO_PUBLIC_ARENA` no celular. Copie `.env.exemplo` para `.env`; o `.env` não vai para o Git.

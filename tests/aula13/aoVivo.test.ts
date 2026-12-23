@@ -1,6 +1,6 @@
 // Aula 13: WebSocket. Eventos ao vivo, sem perder nem repetir nada quando a conexão cai.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { acompanhar } from "../../app/src/rede/aoVivo.ts";
+import { acompanhar, type OpcoesAoVivo } from "../../app/src/rede/aoVivo.ts";
 import type { Evento } from "../../contracts/api.ts";
 
 class SocketFalso {
@@ -25,6 +25,7 @@ class SocketFalso {
   }
   abrir() { this.readyState = 1; this.emitir("open", new Event("open")); }
   mandar(ev: Partial<Evento>) { this.emitir("message", { data: JSON.stringify({ partida: "p1", ...ev }) }); }
+  errar() { this.emitir("error", new Event("error")); }
   cair(codigo = 1006) {
     if (this.readyState === 3) return;
     this.readyState = 3;
@@ -37,10 +38,10 @@ const lance = (numero: number): Partial<Evento> => ({ tipo: "lance", numero, lan
 beforeEach(() => { vi.useFakeTimers(); SocketFalso.abertos = []; });
 afterEach(() => vi.useRealTimers());
 
-function comecar() {
+function comecar(opcoes: OpcoesAoVivo = {}, partida = "p1") {
   const recebidos: Evento[] = [];
-  const parar = acompanhar("ws://arena.teste", "p1", e => recebidos.push(e),
-    { WebSocket: SocketFalso as unknown as typeof WebSocket, esperaMs: 1000 });
+  const parar = acompanhar("ws://arena.teste", partida, e => recebidos.push(e),
+    { WebSocket: SocketFalso as unknown as typeof WebSocket, esperaMs: 1000, ...opcoes });
   return { recebidos, parar };
 }
 
@@ -100,5 +101,50 @@ describe("acompanhar uma partida", () => {
     (s as any).onmessage?.({ data: "isto não é json" });
     s.mandar(lance(1));
     expect(recebidos).toHaveLength(1);
+  });
+  it("o id da partida vai codificado no endereço", () => {
+    comecar({}, "p1?depois=99");
+    expect(SocketFalso.abertos[0]!.url).toBe("ws://arena.teste/ws/partidas/p1%3Fdepois%3D99");
+  });
+});
+
+describe("a página que já buscou a partida", () => {
+  it("começa do evento que ela já tem, e não do primeiro", () => {
+    const { recebidos } = comecar({ depois: 12 });
+    const s = SocketFalso.abertos[0]!;
+    expect(s.url).toBe("ws://arena.teste/ws/partidas/p1?depois=12");
+    s.abrir(); s.mandar(lance(12)); s.mandar(lance(13));
+    expect(recebidos.map(e => e.numero)).toEqual([13]);
+  });
+});
+
+describe("a conexão que cai mais de uma vez", () => {
+  it("com a Arena fora do ar, tenta uma vez por espera, e nunca antes dela", async () => {
+    comecar();
+    for (let tentativa = 1; tentativa <= 4; tentativa++) {
+      expect(SocketFalso.abertos).toHaveLength(tentativa);
+      SocketFalso.abertos[tentativa - 1]!.cair();
+      await vi.advanceTimersByTimeAsync(999);
+      expect(SocketFalso.abertos, "reconectou antes da espera").toHaveLength(tentativa);
+      await vi.advanceTimersByTimeAsync(1);
+    }
+    expect(SocketFalso.abertos).toHaveLength(5);
+  });
+  it("o erro seguido da queda abre uma conexão nova, e não duas", async () => {
+    comecar();
+    SocketFalso.abertos[0]!.errar();
+    SocketFalso.abertos[0]!.cair();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(SocketFalso.abertos).toHaveLength(2);
+  });
+  it("depois de reconectar, parar fecha a conexão nova", async () => {
+    const { parar } = comecar();
+    SocketFalso.abertos[0]!.cair();
+    await vi.advanceTimersByTimeAsync(1000);
+    SocketFalso.abertos[1]!.abrir();
+    parar();
+    expect(SocketFalso.abertos[1]!.fechadoPeloCliente).toBe(true);
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(SocketFalso.abertos).toHaveLength(2);
   });
 });

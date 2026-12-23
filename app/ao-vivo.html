@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partida ao vivo (aula 13)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 52rem; margin: 1rem auto; padding: 0 1rem; }
+    .botoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .telas { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+    .telas section { border: 1px solid #334155; border-radius: .5rem; padding: 0 1rem 1rem; }
+    button { font: inherit; padding: .5rem .9rem; border: 1px solid #334155; border-radius: .5rem; background: #fff; cursor: pointer; }
+    :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+    .lances { font-size: 1.2rem; font-weight: 600; min-height: 1.6rem; }
+    .conexoes { font: .85rem ui-monospace, monospace; background: #f1f5f9; padding: .5rem; border-radius: .4rem; height: 9rem; overflow: auto; white-space: pre-wrap; }
+    #aviso { min-height: 1.5rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Partida ao vivo</h1>
+  <p>A Arena aqui é de mentira e mora dentro da página: nenhum pedido sai do navegador. As duas telas
+     acompanham a mesma partida, a do Bruno e a sua (<code>acompanhar</code>, em <code>aoVivo.ts</code>).</p>
+  <div class="botoes">
+    <button id="jogar">O adversário joga</button>
+    <button id="cair">A conexão cai</button>
+    <button id="arena" aria-pressed="false">Desligar a Arena</button>
+    <button id="parar">Parar a sua tela</button>
+    <button id="abrir">Abrir a sua tela de novo</button>
+  </div>
+  <p id="aviso" role="status"></p>
+  <div class="telas">
+    <section aria-labelledby="t-bruno">
+      <h2 id="t-bruno">O Bruno</h2>
+      <p>Lances:</p><p class="lances" id="lances-bruno"></p>
+      <p>Conexões: <span id="n-bruno">0</span></p><div class="conexoes" id="con-bruno" tabindex="0" role="log" aria-live="off" aria-label="Conexões do Bruno"></div>
+    </section>
+    <section aria-labelledby="t-sua">
+      <h2 id="t-sua">A sua</h2>
+      <p>Lances:</p><p class="lances" id="lances-sua"></p>
+      <p>Conexões: <span id="n-sua">0</span></p><div class="conexoes" id="con-sua" tabindex="0" role="log" aria-live="off" aria-label="Conexões da sua tela"></div>
+    </section>
+  </div>
+  <script type="module" src="./src/rede/ver-ao-vivo.ts"></script>
+</body>
+</html>
