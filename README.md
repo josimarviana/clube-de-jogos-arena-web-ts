@@ -58,6 +58,7 @@ Os testes dizem se a aula passou. Para ver o resultado com os próprios olhos:
 | 14 | `npm run dev` e abra <http://localhost:5173/chat.html>: a partida e o chat na tela do Bruno e na sua, com a desistência que uma parte vê e a outra não |
 | 15 | `npm run dev` e abra <http://localhost:5173/sala.html>: a sala de espera na tela do Bruno e na sua, com o recado que muda de dono quando alguém entra |
 | 16 | `npm run dev` e abra <http://localhost:5173/ranking.html>: o ranking que pisca a cada segundo, na tela do Bruno, e o seu, com a Arena que demora e que sai do ar |
+| 17 | `npm run dev` e abra <http://localhost:5173/bruno.html>, o site do Bruno, e <http://localhost:5173>, o seu, com um endereço para cada tela e uma Arena de mentira |
 | 27 e 28 | `npm run dev` e abra <http://localhost:5173>: o cliente web completo, ligado à Arena do livro 4 |
 | 19 em diante | `cd mobile && npx expo start`, e abra no celular com o Expo Go |
 
@@ -71,6 +72,7 @@ Os testes dizem se a aula passou. Para ver o resultado com os próprios olhos:
 - Na aula 14, a loja começa do `ultimoEvento` da partida inicial: os eventos até ele já estão contados.
 - Na aula 15, o cartão mostra o `children` no pé, e a `SalaDeEspera` chama `aoConvidar(apelido, recado)`; o recado que está sendo escrito continua com a mesma pessoa quando alguém entra ou sai.
 - Na aula 16, o `Ranking` pede de novo quando o `jogo` muda ou quando passam `aCada` milissegundos da última resposta; uma função `carregar` nova, com o mesmo jogo, não é motivo.
+- Na aula 17, o `Clube` usa o seu cartão (aula 15) e o seu painel do ranking (aula 16), e o `Cadastro` confere o apelido no formato do contrato (`[a-z0-9_]{3,20}`). O roteador fica fora do `Clube`: `BrowserRouter` na página, `MemoryRouter` nos testes.
 - Na aula 22, o celular guarda o marcador com o AsyncStorage (`@react-native-async-storage/async-storage`); os testes usam uma guarda na memória com a mesma forma.
 - Na aula 24, os avisos usam o `expo-notifications`; os testes trocam a notificação por uma função.
 - Na aula 27, o endereço da Arena vem do build: `VITE_ARENA` no site e `EXPO_PUBLIC_ARENA` no celular. Copie `.env.exemplo` para `.env`; o `.env` não vai para o Git.

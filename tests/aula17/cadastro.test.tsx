@@ -1,6 +1,6 @@
 // Aula 17: formulários e validação.
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { Cadastro } from "../../app/src/componentes/Cadastro.tsx";
 
@@ -25,8 +25,8 @@ describe("o cadastro", () => {
   it("envia os dados quando está tudo certo", async () => {
     const aoEnviar = vi.fn(() => Promise.resolve());
     render(<Cadastro aoEnviar={aoEnviar} />);
-    await preencher({ apelido: "ana", email: "ana@escola.br", senha: "12345678", escola: "IFTM" });
-    expect(aoEnviar).toHaveBeenCalledWith({ apelido: "ana", email: "ana@escola.br", senha: "12345678", escola: "IFTM" });
+    await preencher({ apelido: "ana", email: "ana@escola.br", senha: "12345678", escola: "Instituto Buriti Dourado" });
+    expect(aoEnviar).toHaveBeenCalledWith({ apelido: "ana", email: "ana@escola.br", senha: "12345678", escola: "Instituto Buriti Dourado" });
   });
   it("escola em branco não vai no envio", async () => {
     const aoEnviar = vi.fn(() => Promise.resolve());
@@ -75,5 +75,60 @@ describe("o cadastro", () => {
     falhar(new Error("Esse apelido já existe."));
     expect(await screen.findByRole("alert")).toHaveTextContent("Esse apelido já existe.");
     expect(screen.getByRole("button", { name: "Cadastrar" })).toBeEnabled();
+  });
+});
+
+describe("quem preenche não perde tempo", () => {
+  const certo = { apelido: "ana", email: "ana@escola.br", senha: "12345678" };
+
+  it("o foco vai para o primeiro campo com erro", async () => {
+    render(<Cadastro aoEnviar={vi.fn()} />);
+    await preencher({ apelido: "ana", email: "x", senha: "1" });
+    expect(screen.getByLabelText("E-mail")).toHaveFocus();
+  });
+  it.each(["Ana Maria", "an", "josé", "ana-maria"])("recusa o apelido %s antes da Arena", async apelido => {
+    const aoEnviar = vi.fn();
+    render(<Cadastro aoEnviar={aoEnviar} />);
+    await preencher({ ...certo, apelido });
+    expect(aoEnviar).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Apelido")).toHaveAccessibleDescription("Use de 3 a 20 letras minúsculas sem acento, números ou _.");
+  });
+  it.each(["elisa@", "@clube.test", "@"])("recusa o e-mail %s", async email => {
+    const aoEnviar = vi.fn();
+    render(<Cadastro aoEnviar={aoEnviar} />);
+    await preencher({ ...certo, email });
+    expect(aoEnviar).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("E-mail")).toHaveAccessibleDescription("Escreva um e-mail válido.");
+  });
+  it("a senha vai como foi escrita, com os espaços", async () => {
+    const aoEnviar = vi.fn(() => Promise.resolve());
+    render(<Cadastro aoEnviar={aoEnviar} />);
+    await preencher({ ...certo, senha: " três torres " });
+    expect(aoEnviar).toHaveBeenCalledWith({ ...certo, senha: " três torres " });
+  });
+  it("se a Arena recusar, o que foi escrito continua nos campos", async () => {
+    render(<Cadastro aoEnviar={() => Promise.reject(new Error("Esse apelido já existe."))} />);
+    await preencher(certo);
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
+    expect(screen.getByLabelText("Apelido")).toHaveValue("ana");
+    expect(screen.getByLabelText("E-mail")).toHaveValue("ana@escola.br");
+  });
+  it("Enter duas vezes envia uma vez só", async () => {
+    const aoEnviar = vi.fn(() => new Promise<void>(() => {}));
+    render(<Cadastro aoEnviar={aoEnviar} />);
+    const u = userEvent.setup();
+    await u.type(screen.getByLabelText("Apelido"), certo.apelido);
+    await u.type(screen.getByLabelText("E-mail"), certo.email);
+    await u.type(screen.getByLabelText("Senha"), certo.senha + "{Enter}{Enter}");
+    expect(aoEnviar).toHaveBeenCalledTimes(1);
+  });
+  it("a página não recarrega: a senha não pode ir parar no endereço", () => {
+    const { container } = render(<Cadastro aoEnviar={vi.fn()} />);
+    expect(fireEvent.submit(container.querySelector("form")!)).toBe(false);   // false: alguém chamou o preventDefault
+  });
+  it("sem rede, o aviso é em português", async () => {
+    render(<Cadastro aoEnviar={() => Promise.reject(new TypeError("Failed to fetch"))} />);
+    await preencher(certo);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Sem conexão com a Arena.");
   });
 });
