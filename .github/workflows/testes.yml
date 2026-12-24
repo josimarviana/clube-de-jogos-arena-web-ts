@@ -1,6 +1,19 @@
 name: testes
 on: [push, pull_request]
 jobs:
+  contrato:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: origem
+        run: node -p '"commit=" + require("./contracts/origem.json").commit' >> "$GITHUB_OUTPUT"
+      - name: A Arena, no commit de onde a cópia saiu
+        uses: actions/checkout@v4
+        with:
+          repository: josimarviana/clube-de-jogos-arena-backend-java
+          ref: ${{ steps.origem.outputs.commit }}
+          path: arena
+      - run: bash tests/confere-contrato.sh arena
   testes:
     runs-on: ubuntu-latest
     steps:

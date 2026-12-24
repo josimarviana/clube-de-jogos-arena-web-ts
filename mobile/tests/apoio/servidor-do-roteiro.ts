@@ -26,12 +26,13 @@ export function servidorDoRoteiro() {
       enviados.push(envio);
       const esperado = roteiro.lances[feitos]!;
       expect(esperado.assento).toBe(0);
-      expect(envio.numero).toBe(feitos);
+      expect(envio.numero).toBe(feitos + 1);
       const l = envio.lance as LanceDamas;
       expect({ de: l.de, para: l.para }).toEqual({ de: esperado.lance.de, para: esperado.lance.para });
       feitos++;
-      queueMicrotask(() => evento({ tipo: "lance", partida: id, numero: feitos, lance: { numero: feitos, assento: 0, lance: esperado.lance, em: "" } }));
-      return esperado.lance;
+      const registrado: Evento = { tipo: "lance", partida: id, numero: feitos, lance: { numero: feitos, assento: 0, lance: esperado.lance, em: "" } };
+      queueMicrotask(() => evento(registrado));
+      return registrado;
     },
   };
   const acompanhar = (id: string, f: (e: Evento) => void) => { expect(id).toBe("p1"); aoEvento = f; return () => { parado = true; aoEvento = null; }; };

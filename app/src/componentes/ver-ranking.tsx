@@ -25,7 +25,8 @@ function ranking(jogo: Jogo, tela: string): Promise<LinhaDoRanking[]> {
   const ms = jogo === "damas" ? espera : 300;
   return new Promise((cumprir, rejeitar) => setTimeout(() => {
     if (!noAr) { rejeitar(new TypeError("Failed to fetch")); return; }
-    cumprir(Object.entries(elo[jogo]).map(([apelido, elo]) => ({ apelido, elo })).sort((a, b) => b.elo - a.elo));
+    cumprir(Object.entries(elo[jogo]).sort((a, b) => b[1] - a[1])
+      .map(([apelido, elo], i) => ({ posicao: i + 1, apelido, elo, partidas: 10 })));
   }, ms));
 }
 

@@ -6,7 +6,7 @@ import { PainelDoRanking } from "../../app/src/componentes/PainelDoRanking.tsx";
 import type { Jogo } from "../../contracts/arena.ts";
 
 const LIDER: Record<Jogo, string> = { damas: "ana", xadrez: "carla", baralho: "bruno" };
-const arena = () => vi.fn(async (jogo: Jogo) => [{ apelido: LIDER[jogo], elo: 1500 }]);
+const arena = () => vi.fn(async (jogo: Jogo) => [{ posicao: 1, apelido: LIDER[jogo], elo: 1500, partidas: 10 }]);
 const botao = (name: string) => screen.getByRole("button", { name });
 
 describe("o painel do ranking", () => {
@@ -26,7 +26,7 @@ describe("o painel do ranking", () => {
     expect(screen.queryByText("ana (1500)")).toBeNull();
   });
   it("até o outro jogo responder, a lista antiga continua na tela", async () => {
-    const carregar = (j: Jogo) => j === "damas" ? Promise.resolve([{ apelido: "ana", elo: 1500 }]) : new Promise<never>(() => {});
+    const carregar = (j: Jogo) => j === "damas" ? Promise.resolve([{ posicao: 1, apelido: "ana", elo: 1500, partidas: 10 }]) : new Promise<never>(() => {});
     render(<PainelDoRanking carregar={carregar} />);
     await screen.findByText("ana (1500)");
     await userEvent.click(botao("Xadrez"));

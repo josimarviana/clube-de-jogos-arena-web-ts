@@ -5,7 +5,7 @@ export type Papel = "jogador" | "arbitro" | "admin";
 
 export interface Cadastro { apelido: string; email: string; senha: string; escola?: string }
 export interface Jogador { apelido: string; escola?: string; papel: Papel; elo: Record<string, number> }
-export interface Token { token: string; expira: string }
+export interface Token { token: string; expiraEm: string }
 
 export interface Ritmo { minutos: number; incrementoSegundos: number }
 export interface Assento { numero: NumeroDoAssento; apelido: string; ia?: boolean }
@@ -45,7 +45,7 @@ export interface Evento {
 }
 
 export interface Vencedor { apelido: string; vitorias: number }
-export interface LinhaDoRanking { apelido: string; elo: number; partidas?: number }
+export interface LinhaDoRanking { posicao: number; apelido: string; elo: number; partidas: number }
 
 /** Os erros da Arena (RFC 9457). */
 export interface Problema {

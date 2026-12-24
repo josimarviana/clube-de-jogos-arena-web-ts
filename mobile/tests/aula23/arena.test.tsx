@@ -37,7 +37,7 @@ describe("o mesmo cliente do navegador", () => {
     expect(c.cliente).toBeInstanceOf(ClienteArena);
   });
   test("o lance que sai do celular é o mesmo que sai do navegador", async () => {
-    const lance = { numero: 0, lance: roteiro.lances[0]!.lance };
+    const lance = { numero: 1, lance: roteiro.lances[0]!.lance };
     const doNavegador = fetchQueAnota();
     const web = new ClienteArena("https://arena.exemplo/api/v1", { fetch: doNavegador.fetch });
     await web.entrar("ana", "senha-da-ana");

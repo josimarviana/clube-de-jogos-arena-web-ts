@@ -71,7 +71,7 @@ export function arenaDeTorneio(agora = new Date()) {
     pedidos.push({ metodo, caminho: caminho + url.search, autorizacao });
     if (metodo === "POST" && caminho === "/sessoes") {
       const { apelido } = JSON.parse(String(init.body)) as { apelido: string };
-      return json(200, { token: "tok-" + apelido, expira: new Date(agora.getTime() + 3_600_000).toISOString() });
+      return json(200, { token: "tok-" + apelido, expiraEm: new Date(agora.getTime() + 3_600_000).toISOString() });
     }
     if (metodo === "GET" && caminho === "/torneios") {
       return json(200, torneios.map(({ inscritos, classificacao, escolas, campeao, ...t }) => t));

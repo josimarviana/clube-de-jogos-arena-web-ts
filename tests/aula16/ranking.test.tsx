@@ -12,7 +12,7 @@ function promessa<T>() {
   return { p, ok, falha };
 }
 const naTela = () => screen.queryAllByRole("listitem").map(li => li.textContent);
-const linhas = (...nomes: string[]): LinhaDoRanking[] => nomes.map((apelido, i) => ({ apelido, elo: 1500 - i * 10 }));
+const linhas = (...nomes: string[]): LinhaDoRanking[] => nomes.map((apelido, i) => ({ posicao: i + 1, apelido, elo: 1500 - i * 10, partidas: 10 }));
 
 describe("o ranking", () => {
   it("mostra a lista quando chega", async () => {
@@ -132,7 +132,7 @@ describe("quando pedir de novo", () => {
     expect(carregar).toHaveBeenCalledTimes(2);
     expect(naTela()).toEqual(["ana (1500)", "bruno (1490)"]);
     const ana = screen.getByText("ana (1500)");
-    await act(async () => segundo.ok([{ apelido: "bruno", elo: 1510 }, { apelido: "ana", elo: 1500 }]));
+    await act(async () => segundo.ok([{ posicao: 1, apelido: "bruno", elo: 1510, partidas: 11 }, { posicao: 2, apelido: "ana", elo: 1500, partidas: 10 }]));
     expect(naTela()).toEqual(["bruno (1510)", "ana (1500)"]);
     expect(screen.getByText("ana (1500)")).toBe(ana);
   });

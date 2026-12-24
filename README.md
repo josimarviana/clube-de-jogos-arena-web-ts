@@ -8,7 +8,7 @@ A Arena do Córrego Rico já existe no servidor (livro 4). Aqui você escreve a 
 
 | Pasta | O que é |
 |---|---|
-| `contracts/` | o contrato da Arena: `arena.ts` (lances e estados), `api.ts` (os corpos da API), `openapi.yaml`, `arena.schema.json` e `exemplos/`. Não mude estes arquivos. |
+| `contracts/` | o contrato da Arena: `arena.ts` (lances e estados), `api.ts` (os corpos da API), `openapi.yaml`, `arena.schema.json` e `exemplos/`. É uma cópia do contrato da Arena (livro 4), na versão que está em `origem.json`. Não mude estes arquivos. |
 | `pagina/` | a página do clube em HTML e CSS (aulas 1 a 3) |
 | `app/src/` | o cliente web: placar, contrato, listas, tabuleiro, regras offline, cartas, rede, estado, componentes, a página da partida (aulas 4 a 18), a entrada do site (aula 27) e o torneio (aula 28) |
 | `app/testes/` | os testes que você mesmo escreve na aula 7 |
@@ -66,6 +66,7 @@ Os testes dizem se a aula passou. Para ver o resultado com os próprios olhos:
 - Cada arquivo de `app/src/` e `mobile/src/` diz no comentário o que a aula pede: os nomes, os atributos (`data-casa`, `data-carta`...) e as mensagens.
 - As casas das damas seguem a numeração do livro 1: casa = linha × 4 + (coluna ÷ 2, sem resto) + 1, com a linha 0 do lado das pretas.
 - O token da Arena fica só na memória (aula 12): nada de `localStorage`.
+- Na aula 12, o `jogar` manda o número do lance **novo** (o primeiro é 1, e o próximo é `partida.numero + 1`) e recebe o evento que a Arena registrou. O `eu` pede `/jogadores/{apelido}`, com o apelido de quem entrou.
 - Na aula 13, o ao vivo abre `ws://<servidor>/ws/partidas/{id}` e a reconexão pede `?depois=N`, com o número do último evento recebido. A página que já buscou a partida passa o `ultimoEvento` dela em `opcoes.depois`.
 - Na aula 14, a loja começa do `ultimoEvento` da partida inicial: os eventos até ele já estão contados.
 - Na aula 15, o cartão mostra o `children` no pé, e a `SalaDeEspera` chama `aoConvidar(apelido, recado)`; o recado que está sendo escrito continua com a mesma pessoa quando alguém entra ou sai.

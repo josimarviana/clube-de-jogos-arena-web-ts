@@ -28,14 +28,14 @@ async function arenaDeMentira(entrada: RequestInfo | URL, init: RequestInit = {}
 function rotear(metodo: string, caminho: string, auth: string | null, corpo: BodyInit | null | undefined): Response {
   if (metodo === "POST" && caminho === "/sessoes") {
     const { apelido, senha } = JSON.parse(String(corpo));
-    if (apelido !== "ana" || senha !== "senha-boa-123") return problema(401, "/erros/credenciais", "Apelido ou senha não conferem.");
+    if (apelido !== "ana" || senha !== "senha-boa-123") return problema(401, "/erros/entrada-recusada", "Apelido ou senha não conferem.");
     tokenValido = "tok-" + Math.random().toString(36).slice(2);
     return responder(200, { token: tokenValido, expira: "2026-12-31T23:59:59Z" });
   }
   if (!tokenValido || auth !== "Bearer " + tokenValido) return problema(401, "/erros/sem-sessao", "Sua sessão terminou. Entre de novo.");
-  if (caminho === "/jogadores/eu") return responder(200, { apelido: "ana", papel: "jogador", elo: { damas: 1210 } });
+  if (caminho === "/jogadores/ana") return responder(200, { apelido: "ana", papel: "jogador", elo: { damas: 1210 } });
   if (caminho.startsWith("/partidas?")) return responder(200, partidasDaArena);
-  return problema(404, "/erros/partida-inexistente", "Essa partida não existe.");
+  return problema(404, "/erros/nao-encontrado", "Essa partida não existe.");
 }
 
 /** A frase da tela: o title do problema da Arena, ou a frase da aula 11 para o resto. */

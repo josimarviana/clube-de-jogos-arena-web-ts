@@ -15,15 +15,16 @@ function arena(extra: (p: Pedido) => { status: number; corpo?: unknown } | undef
     if (r) return r;
     if (p.metodo === "POST" && p.caminho === "/api/v1/sessoes") {
       const { apelido, senha } = p.corpo as { apelido: string; senha: string };
-      return apelido === "ana" && senha === "senha-boa-123" ? { status: 200, corpo: { token: "tok-ana", expira: "2026-12-31T00:00:00Z" } }
-        : problema(401, "/erros/credenciais", "Apelido ou senha não conferem");
+      return apelido === "ana" && senha === "senha-boa-123" ? { status: 200, corpo: { token: "tok-ana", expiraEm: "2026-12-31T00:00:00Z" } }
+        : problema(401, "/erros/entrada-recusada", "Apelido ou senha não conferem");
     }
     if (p.cabecalhos.get("authorization") !== "Bearer tok-ana") return problema(401, "/erros/sem-sessao", "Entre de novo");
-    if (p.caminho === "/api/v1/jogadores/eu") return { status: 200, corpo: { apelido: "ana", papel: "jogador", elo: {} } };
+    if (p.caminho === "/api/v1/jogadores/ana") return { status: 200, corpo: { apelido: "ana", papel: "jogador", elo: {} } };
     if (p.caminho.startsWith("/api/v1/partidas?")) return { status: 200, corpo: [partida] };
     if (p.caminho === "/api/v1/partidas/p1" && p.metodo === "GET") return { status: 200, corpo: partida };
-    if (p.caminho === "/api/v1/partidas/p1/lances") return { status: 201, corpo: { jogo: "damas", de: 22, para: 18, texto: "22-18" } };
-    if (p.caminho === "/api/v1/partidas/zz") return problema(404, "/erros/partida-inexistente", "Partida não encontrada");
+    if (p.caminho === "/api/v1/partidas/p1/lances") return { status: 201, corpo: { tipo: "lance", partida: "p1", numero: 1,
+      lance: { numero: 1, assento: 0, lance: { jogo: "damas", de: 22, para: 18, texto: "22-18" }, em: "2026-12-24T12:00:00Z" } } };
+    if (p.caminho === "/api/v1/partidas/zz") return problema(404, "/erros/nao-encontrado", "Partida não encontrada");
     return problema(500, "/erros/interno", "?");
   });
 }
@@ -72,14 +73,14 @@ describe("entrar", () => {
     const c = new ClienteArena(BASE + "/", { fetch: s.fetch });
     await c.entrar("ana", "senha-boa-123");
     await c.eu();
-    expect(s.pedidos.map(p => p.caminho)).toEqual(["/api/v1/sessoes", "/api/v1/jogadores/eu"]);
+    expect(s.pedidos.map(p => p.caminho)).toEqual(["/api/v1/sessoes", "/api/v1/jogadores/ana"]);
   });
 });
 
 describe("a sessão que expira", () => {
   it("401 esquece o token e chama aoSairDaSessao", async () => {
     let expirou = false;
-    const s = arena(p => (expirou && p.caminho === "/api/v1/jogadores/eu" ? problema(401, "/erros/sem-sessao", "Entre de novo") : undefined));
+    const s = arena(p => (expirou && p.caminho === "/api/v1/jogadores/ana" ? problema(401, "/erros/sem-sessao", "Entre de novo") : undefined));
     const aoSair = vi.fn();
     const c = new ClienteArena(BASE, { fetch: s.fetch, aoSairDaSessao: aoSair });
     await c.entrar("ana", "senha-boa-123");
@@ -108,19 +109,19 @@ describe("as partidas", () => {
     const s = arena();
     const c = new ClienteArena(BASE, { fetch: s.fetch });
     await c.entrar("ana", "senha-boa-123");
-    const l = await c.jogar("p1", { numero: 0, lance: { jogo: "damas", de: 22, para: 18 } });
-    expect(l).toMatchObject({ texto: "22-18" });
+    const e = await c.jogar("p1", { numero: 1, lance: { jogo: "damas", de: 22, para: 18 } });
+    expect(e).toMatchObject({ tipo: "lance", numero: 1, lance: { numero: 1, lance: { texto: "22-18" } } });
     const ultimo = s.pedidos.at(-1)!;
     expect(ultimo.metodo).toBe("POST");
     expect(ultimo.cabecalhos.get("content-type")).toMatch(/application\/json/);
-    expect(ultimo.corpo).toEqual({ numero: 0, lance: { jogo: "damas", de: 22, para: 18 } });
+    expect(ultimo.corpo).toEqual({ numero: 1, lance: { jogo: "damas", de: 22, para: 18 } });
   });
   it("partida que não existe vira ErroDaArena com o tipo do problema", async () => {
     const c = new ClienteArena(BASE, { fetch: arena().fetch });
     await c.entrar("ana", "senha-boa-123");
     const erro = await c.partida("zz").catch(e => e);
     expect(erro).toBeInstanceOf(ErroDaArena);
-    expect(erro.problema.type).toBe("/erros/partida-inexistente");
+    expect(erro.problema.type).toBe("/erros/nao-encontrado");
   });
   it("o id vai codificado no caminho", async () => {
     const s = arena();
@@ -135,7 +136,7 @@ describe("as partidas", () => {
       ? { status: 422, corpo: { type: "/erros/lance-ilegal", title: "Lance ilegal", status: 422, lancesLegais: legais } } : undefined));
     const c = new ClienteArena(BASE, { fetch: s.fetch });
     await c.entrar("ana", "senha-boa-123");
-    const erro = await c.jogar("p1", { numero: 0, lance: { jogo: "damas", de: 23, para: 19 } }).catch(e => e);
+    const erro = await c.jogar("p1", { numero: 1, lance: { jogo: "damas", de: 23, para: 19 } }).catch(e => e);
     expect(erro).toBeInstanceOf(ErroDaArena);
     expect(erro.problema).toMatchObject({ status: 422, type: "/erros/lance-ilegal", lancesLegais: legais });
   });

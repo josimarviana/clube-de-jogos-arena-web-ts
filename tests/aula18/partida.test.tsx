@@ -27,11 +27,12 @@ function servidor() {
     jogar: vi.fn(async (id: string, envio: { numero: number; lance: LanceDamas }) => {
       const esperado = roteiro.lances[feitos]!;
       expect(esperado.assento, "a página jogou fora da vez").toBe(0);
-      expect(envio.numero).toBe(feitos);
+      expect(envio.numero, "o próximo lance é o " + (feitos + 1)).toBe(feitos + 1);
       expect({ de: envio.lance.de, para: envio.lance.para }).toEqual({ de: esperado.lance.de, para: esperado.lance.para });
       feitos++;
-      queueMicrotask(() => evento({ tipo: "lance", partida: id, numero: feitos, lance: { numero: feitos, assento: 0, lance: esperado.lance, em: "" } }));
-      return esperado.lance;
+      const registrado: Evento = { tipo: "lance", partida: id, numero: feitos, lance: { numero: feitos, assento: 0, lance: esperado.lance, em: "" } };
+      queueMicrotask(() => evento(registrado));
+      return registrado;
     }),
   };
   const acompanhar = vi.fn((id: string, f: (e: Evento) => void) => { aoEvento = f; return () => { parado = true; aoEvento = null; }; });
