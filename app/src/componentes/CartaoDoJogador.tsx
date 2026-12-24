@@ -4,7 +4,8 @@ import type { Jogador } from "../../../contracts/api.ts";
 
 export interface PropsDoCartao {
   jogador: Jogador;
-  foto?: string;   // endereço da foto; sem foto, mostre as iniciais
+  foto?: string;           // endereço da foto; sem foto, mostre as iniciais
+  children?: ReactNode;    // o que a tela quiser pôr no pé do cartão: um botão, um recado, nada
 }
 
 /**
@@ -13,7 +14,8 @@ export interface PropsDoCartao {
  *    (até duas letras, num elemento com aria-hidden="true");
  *  - o apelido num <h2>;
  *  - a escola, se houver;
- *  - um item "damas: 1200" para cada jogo em jogador.elo, em ordem alfabética.
+ *  - um item "damas: 1200" para cada jogo em jogador.elo, em ordem alfabética;
+ *  - no fim, o children.
  */
 export function CartaoDoJogador(props: PropsDoCartao): ReactNode {
   throw new Error("aula 15: escreva aqui");

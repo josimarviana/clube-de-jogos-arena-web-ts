@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A sala de espera (aula 15)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 60rem; margin: 1rem auto; padding: 0 1rem; }
+    .botoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .telas { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+    .telas > div { border: 1px solid #334155; border-radius: .5rem; padding: 0 1rem 1rem; }
+    button, input { font: inherit; padding: .4rem .7rem; border: 1px solid #334155; border-radius: .5rem; background: #fff; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+    .sala { list-style: none; padding: 0; display: grid; gap: .6rem; }
+    .cartao { border: 1px solid #94a3b8; border-radius: .5rem; padding: .6rem .8rem; }
+    .cartao h2 { display: inline; font-size: 1.1rem; }
+    .cartao p, .cartao ul { margin: .3rem 0; }
+    .iniciais { display: inline-block; min-width: 1.6rem; margin-right: .5rem; padding: .3rem; border-radius: 50%;
+      background: #36206a; color: #fff; text-align: center; }
+    .cartao form { display: flex; flex-wrap: wrap; gap: .4rem; align-items: end; }
+    .cartao input { width: 9rem; }
+    #aviso { min-height: 1.5rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <p>Você é a Carla. A sala é de mentira e mora dentro da página: nenhum pedido sai do navegador.
+     As duas telas recebem a mesma lista, a do Bruno e a sua (<code>SalaDeEspera</code>, em <code>SalaDeEspera.tsx</code>).
+     Escreva um recado para o Bruno em cada uma e chame a Ana.</p>
+  <div class="botoes">
+    <button id="ana">A Ana entra</button>
+    <button id="bruno">O Bruno sai</button>
+    <button id="esvaziar">Todos saem</button>
+  </div>
+  <p id="aviso" role="status"></p>
+  <div class="telas">
+    <div><p><strong>A tela do Bruno</strong></p><div id="tela-bruno"></div></div>
+    <div><p><strong>A sua</strong></p><div id="tela-sua"></div></div>
+  </div>
+  <script type="module" src="./src/componentes/ver-sala.tsx"></script>
+</body>
+</html>
