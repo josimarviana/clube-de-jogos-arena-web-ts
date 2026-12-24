@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O ranking do clube (aula 16)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 60rem; margin: 1rem auto; padding: 0 1rem; }
+    .botoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .telas { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .telas > div { border: 1px solid #334155; border-radius: .5rem; padding: 0 1rem 1rem; min-height: 19rem; }
+    button { font: inherit; padding: .4rem .7rem; margin-right: .3rem; border: 1px solid #334155; border-radius: .5rem;
+      background: #fff; cursor: pointer; }
+    button[aria-pressed="true"] { background: #36206a; color: #fff; }
+    :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+    h2 { font-size: 1.1rem; }
+    ol[aria-busy="true"] { color: #595959; }
+    [role="alert"] { font-weight: 600; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <p>A Arena é de mentira e mora dentro da página: nenhum pedido sai do navegador.
+     As duas telas têm um relógio que anda a cada segundo. A sua (<code>PainelDoRanking</code> e <code>Ranking</code>)
+     pede o ranking de novo cinco segundos depois de cada resposta.</p>
+  <div class="botoes">
+    <button id="vitoria">A Carla ganha da Ana nas damas</button>
+    <button id="lenta" aria-pressed="false">A Arena demora nas damas</button>
+    <button id="fora" aria-pressed="false">A Arena sai do ar</button>
+  </div>
+  <div class="telas">
+    <div><p><strong>A tela do Bruno</strong> (pedidos: <span id="pedidos-bruno">0</span>)</p><div id="tela-bruno"></div></div>
+    <div><p><strong>A sua</strong> (pedidos: <span id="pedidos-sua">0</span>)</p><div id="tela-sua"></div></div>
+  </div>
+  <script type="module" src="./src/componentes/ver-ranking.tsx"></script>
+</body>
+</html>
