@@ -6,5 +6,7 @@ export const cores = {
   papel: "#f4f3fb",      // o fundo
   cartao: "#ffffff",
   tinta: "#1f2328",      // o texto
+  casa: "#7f79dc",       // as casas escuras do tabuleiro, iguais às do site
+  erro: "#991b1b",
   ouro: "#f2c14e",       // só sobre a noite
 };

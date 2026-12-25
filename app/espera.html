@@ -4,18 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Esperar a Arena (aula 11)</title>
+  <link rel="stylesheet" href="/clube.css">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 1rem auto; padding: 0 1rem; }
-    #relogio { font: 700 2.5rem ui-monospace, monospace; display: block; margin: .5rem 0 1rem; }
-    .botoes { display: flex; flex-wrap: wrap; gap: .5rem; }
-    button { font: inherit; padding: .5rem .9rem; border: 1px solid #334155; border-radius: .5rem; background: #fff; cursor: pointer; }
-    button:disabled { opacity: .6; cursor: progress; }
-    :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
-    #aviso { min-height: 1.5rem; font-weight: 600; }
+    #relogio { display: block; margin: .5rem 0 1rem; font: 700 2.5rem ui-monospace, monospace; }
   </style>
 </head>
 <body>
-  <h1>Esperar a Arena</h1>
+  <header class="faixa"><p>Clube de Jogos do Córrego Rico</p><h1>Esperar a Arena</h1></header>
+  <main>
   <p>O relógio anda de décimo em décimo de segundo. Se ele parar, a página congelou: nenhum clique, nenhum aviso, nada é desenhado.
      A Arena aqui é de mentira: responde depois de 1 segundo, ou nunca.</p>
   <output id="relogio" aria-hidden="true">0,0 s</output>
@@ -25,6 +21,7 @@
     <button id="nunca">A Arena não responde</button>
   </div>
   <p id="aviso" role="status"></p>
+  </main>
   <script type="module" src="./src/rede/ver.ts"></script>
 </body>
 </html>

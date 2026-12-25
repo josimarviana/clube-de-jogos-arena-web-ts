@@ -4,30 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ver a mão de cartas (aula 10)</title>
+  <link rel="stylesheet" href="/clube.css">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 1rem auto; padding: 0 1rem; }
     section { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .75rem 0; }
-    [data-mesa] { min-height: 7rem; border: 2px dashed #64748b; border-radius: .75rem; padding: .5rem; }
-    [data-carta] { width: 4.5rem; height: 6.5rem; border: 1px solid #334155; border-radius: .5rem;
-                   background: #fff; font: inherit; font-size: .85rem; cursor: grab;
-                   transition: transform .2s ease-out; }
+    [data-mesa] { min-height: 7.5rem; border: 2px dashed var(--anil); padding: .5rem; }
+    [data-carta] { width: 4.5rem; height: 6.5rem; padding: .3rem; border: 1px solid var(--tinta); border-radius: 6px;
+                   background: #fff; color: var(--tinta); font-size: .85rem; cursor: grab; transition: transform .2s ease-out; }
     [data-carta]:hover { transform: translateY(-.4rem); }
-    [data-mesa] [data-carta] { cursor: default; transform: none; color: #0f172a; }   /* o botão desabilitado fica legível */
+    [data-mesa] [data-carta] { cursor: default; transform: none; color: var(--tinta); border-style: solid; }   /* o botão desabilitado fica legível */
     [data-verso] { display: inline-block; width: 1.6rem; height: 2.4rem; margin-right: -.6rem;
-                   border: 1px solid #1e3a8a; border-radius: .3rem;
-                   background: repeating-linear-gradient(45deg, #1e40af 0 4px, #3b82f6 4px 8px); }
+                   border: 1px solid #fff; border-radius: 3px;
+                   background: repeating-linear-gradient(45deg, var(--noite) 0 4px, var(--anil) 4px 8px); }
     [role="group"] { margin-right: 1.5rem; }
-    :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) { [data-carta] { transition: none; } [data-carta]:hover { transform: none; } }
-    .erro { color: #b91c1c; }
   </style>
 </head>
 <body>
-  <h1>A mão da aula 10</h1>
+  <header class="faixa"><p>Clube de Jogos do Córrego Rico</p><h1>A mão da aula 10</h1></header>
+  <main>
   <p>Arraste uma carta até a mesa, ou use Tab e Enter. A página só mostra o que o assento 2 recebeu da Arena: a sua mão e quantas cartas cada um dos outros tem.</p>
   <div id="mao"></div>
   <h2 id="titulo-jogadas">Jogadas enviadas</h2>
   <ol id="jogadas" aria-labelledby="titulo-jogadas"></ol>
+  </main>
   <script type="module" src="./src/cartas/ver.ts"></script>
 </body>
 </html>

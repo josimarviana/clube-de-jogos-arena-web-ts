@@ -1,0 +1,63 @@
+/* A aparência do clube, em todas as telas do site: as mesmas cores do app (mobile/src/tema.ts). */
+:root {
+  --noite: #14113d;      /* o alto da tela */
+  --anil: #3d38a8;       /* botões e destaques */
+  --lilas: #dedcf7;      /* os fios; texto apagado sobre a noite */
+  --papel: #f4f3fb;      /* o fundo */
+  --tinta: #1f2328;      /* o texto */
+  --ouro: #f2c14e;       /* só sobre a noite */
+  --erro: #991b1b;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.45; color: var(--tinta); background: var(--papel); }
+
+/* O alto: a faixa escura vai de lado a lado, e o que está nela se alinha com a página. */
+.faixa, nav[aria-label="Principal"], .menu { background: var(--noite); color: #fff; padding: 0 max(1rem, 50% - 30rem); }
+.faixa { padding-top: 1rem; padding-bottom: 1rem; }
+.faixa p { margin: 0; color: var(--ouro); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.faixa h1, .faixa .titulo { margin: .2rem 0 0; font-size: 1.8rem; font-weight: 700; line-height: 1.2; }
+.faixa .titulo { color: #fff; letter-spacing: 0; text-transform: none; }
+main { max-width: 62rem; margin: 0 auto; padding: 1rem; }
+h1 { line-height: 1.2; }
+
+/* O menu: abas retas, com o traço dourado na tela atual. */
+nav[aria-label="Principal"], .menu { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+nav[aria-label="Principal"] a, .menu button { min-height: 3rem; padding: .7rem 0; border: 0; border-bottom: 3px solid transparent;
+  background: none; color: var(--lilas); text-decoration: none; }
+nav[aria-label="Principal"] a[aria-current="page"] { border-bottom-color: var(--ouro); color: #fff; font-weight: 700; }
+
+/* Botões e campos */
+button, input, select { font: inherit; border-radius: 4px; }
+button { min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--anil); background: var(--anil); color: #fff; cursor: pointer; }
+button:disabled { border-style: dashed; background: #fff; color: #595959; cursor: default; }
+input, select { min-height: 2.75rem; padding: .4rem .6rem; border: 1px solid #6b6890; background: #fff; color: var(--tinta); }
+input[aria-invalid="true"] { border: 2px solid var(--erro); }
+form p { display: grid; gap: .25rem; max-width: 24rem; }
+a { color: var(--anil); }
+
+/* Opções de que só uma vale: abas claras. */
+button[aria-pressed] { background: #fff; color: var(--anil); }
+button[aria-pressed="true"] { background: var(--anil); color: #fff; font-weight: 700; }
+
+/* As telas de treino: os controles, e a tela do Bruno ao lado da sua. */
+.botoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+.telas { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+.telas > * { padding: 0 1rem 1rem; background: #fff; border-top: 4px solid var(--anil); }
+.registro { overflow: auto; padding: .5rem; background: var(--papel); font: .85rem ui-monospace, monospace; white-space: pre-wrap; }
+
+/* Avisos */
+#aviso { min-height: 1.5rem; font-weight: 600; }
+.erro, [role="alert"] { font-weight: 600; color: var(--erro); }
+
+/* O tabuleiro: as cores das casas estão no desenhar.ts; aqui, o tamanho e a peça escolhida. */
+svg[role="group"] { display: block; width: 100%; max-width: 32rem; aspect-ratio: 1; }
+[data-escolhida] { stroke: var(--noite); stroke-width: 6; }
+[data-peca="p"][data-escolhida], [data-peca="P"][data-escolhida] { stroke: #fff; }
+
+/* O foco do teclado: anil no claro, dourado na noite. */
+:focus-visible { outline: 3px solid var(--anil); outline-offset: 2px; }
+.faixa :focus-visible, nav[aria-label="Principal"] :focus-visible, .menu :focus-visible { outline-color: var(--ouro); outline-offset: -3px; }
+svg [role="button"]:focus:not(:focus-visible) { outline: none; }      /* no clique, basta a peça marcada */
+svg [role="button"]:focus-visible { outline-color: var(--noite); outline-offset: -3px; }

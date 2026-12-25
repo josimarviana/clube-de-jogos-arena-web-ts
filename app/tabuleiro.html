@@ -4,20 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ver o tabuleiro (aula 8)</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 1rem auto; padding: 0 1rem; }
-    svg { width: 100%; aspect-ratio: 1; display: block; }
-    [data-escolhida] { stroke: #1d4ed8; stroke-width: 6; }
-    :focus-visible { outline: 3px solid #1d4ed8; outline-offset: -3px; }
-    .erro { color: #b91c1c; }
-  </style>
+  <link rel="stylesheet" href="/clube.css">
 </head>
 <body>
-  <h1>O tabuleiro da aula 8</h1>
+  <header class="faixa"><p>Clube de Jogos do Córrego Rico</p><h1>O tabuleiro da aula 8</h1></header>
+  <main>
   <p>Clique numa peça branca e depois numa casa vazia, ou use Tab, Enter e espaço. Esta página não confere as regras: elas entram na aula 9.</p>
   <svg id="tabuleiro" aria-label="Tabuleiro"></svg>
   <h2 id="titulo-lances">Lances</h2>
   <ol id="lances" aria-labelledby="titulo-lances" aria-live="polite"></ol>
+  </main>
   <script type="module" src="./src/tabuleiro/ver.ts"></script>
 </body>
 </html>

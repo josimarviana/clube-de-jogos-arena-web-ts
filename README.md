@@ -11,6 +11,7 @@ A Arena do Córrego Rico já existe no servidor (livro 4). Aqui você escreve a 
 | `contracts/` | o contrato da Arena: `arena.ts` (lances e estados), `api.ts` (os corpos da API), `openapi.yaml`, `arena.schema.json` e `exemplos/`. É uma cópia do contrato da Arena (livro 4), na versão que está em `origem.json`. Não mude estes arquivos. |
 | `pagina/` | a página do clube em HTML e CSS (aulas 1 a 3) |
 | `app/src/` | o cliente web: placar, contrato, listas, tabuleiro, regras offline, cartas, rede, estado, componentes, a página da partida (aulas 4 a 18), a entrada do site (aula 27) e o torneio (aula 28) |
+| `app/clube.css` | pronto: as cores e o layout do clube, em todas as telas do site (as mesmas cores de `mobile/src/tema.ts`) |
 | `app/testes/` | os testes que você mesmo escreve na aula 7 |
 | `mobile/` | o app Expo (aulas 19 a 28), com o seu próprio `package.json`: tabuleiro, marcador de truco, guarda no aparelho, partida ao vivo, avisos, acessibilidade, publicação e torneio |
 | `mobile/testes/` | os testes que você mesmo escreve na aula 26 |

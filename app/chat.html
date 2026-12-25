@@ -4,22 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>O chat e o estado (aula 14)</title>
+  <link rel="stylesheet" href="/clube.css">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 56rem; margin: 1rem auto; padding: 0 1rem; }
-    .botoes { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .telas { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
-    .telas section { border: 1px solid #334155; border-radius: .5rem; padding: 0 1rem 1rem; }
-    button { font: inherit; padding: .5rem .9rem; border: 1px solid #334155; border-radius: .5rem; background: #fff; cursor: pointer; }
-    button:disabled { color: #595959; border-style: dashed; cursor: default; }
-    :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
     .situacao { font-size: 1.2rem; font-weight: 600; }
-    .chat { background: #f1f5f9; padding: .5rem; border-radius: .4rem; height: 8rem; overflow: auto; }
+    .chat { height: 8rem; overflow: auto; padding: .5rem; background: var(--papel); }
     .chat p { margin: .15rem 0; }
-    #aviso { min-height: 1.5rem; font-weight: 600; }
   </style>
 </head>
 <body>
-  <h1>O chat e o estado</h1>
+  <header class="faixa"><p>Clube de Jogos do Córrego Rico</p><h1>O chat e o estado</h1></header>
+  <main>
   <p>Você é a Carla e joga com as pretas contra a Ana. A Arena é de mentira e mora dentro da página: nenhum
      pedido sai do navegador. As duas telas recebem os mesmos eventos, a do Bruno e a sua
      (<code>criarLoja</code>, em <code>loja.ts</code>).</p>
@@ -49,6 +43,7 @@
       <div class="chat" id="chat-sua" role="log" tabindex="0" aria-labelledby="c-sua"></div>
     </section>
   </div>
+  </main>
   <script type="module" src="./src/estado/ver-chat.ts"></script>
 </body>
 </html>
