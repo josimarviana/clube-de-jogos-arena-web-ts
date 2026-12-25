@@ -1,7 +1,8 @@
-// Aula 17: as rotas do clube. Cada tela tem um endereço, e o botão Voltar funciona.
+// Aulas 17 e 18: as rotas do clube. Cada tela tem um endereço, e o botão Voltar funciona.
 import type { ReactNode } from "react";
 import type { Jogo } from "../../../contracts/arena.ts";
 import type { Cadastro, Jogador, LinhaDoRanking } from "../../../contracts/api.ts";
+import type { PropsDaPagina } from "./PaginaDaPartida.tsx";
 
 /** O que o site pede à Arena. Nos testes e na página de exemplo, ela é de mentira. */
 export interface ArenaDoClube {
@@ -12,6 +13,7 @@ export interface ArenaDoClube {
 
 export interface PropsDoClube {
   arena: ArenaDoClube;
+  partidas?: Omit<PropsDaPagina, "id">;   // aula 18
 }
 
 /**
@@ -23,6 +25,7 @@ export interface PropsDoClube {
  *    ou "Não deu para carregar o perfil. Tente de novo." (o resto);
  *  - "/cadastro": o título "Cadastro" e o seu Cadastro; quando a Arena aceita, abre o perfil da pessoa,
  *    no lugar do formulário no histórico;
+ *  - "/partidas/:id" (aula 18, só se vier a prop partidas): o título "Partida <id>" e a sua PaginaDaPartida;
  *  - qualquer outro: o título "Página não encontrada" e um link "Voltar ao início".
  * O título é um <h1 tabIndex={-1}>. Ele também vai para a aba, como "Ranking · Arena do Córrego Rico",
  * e recebe o foco quando a pessoa troca de tela (na chegada, não).
