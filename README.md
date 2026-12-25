@@ -61,7 +61,8 @@ Os testes dizem se a aula passou. Para ver o resultado com os próprios olhos:
 | 17 | `npm run dev` e abra <http://localhost:5173/bruno.html>, o site do Bruno, e <http://localhost:5173>, o seu, com um endereço para cada tela e uma Arena de mentira |
 | 18 | `npm run dev` e abra <http://localhost:5173/partida.html>, a partida do Bruno, e <http://localhost:5173/partidas/treino>, a sua, contra uma Carla de mentira |
 | 27 e 28 | `npm run dev` e abra <http://localhost:5173>: o cliente web completo, ligado à Arena do livro 4 |
-| 19 em diante | `cd mobile && npx expo start`, e abra no celular com o Expo Go |
+| 19 | `cd mobile && npx expo start`, e abra no celular com o Expo Go: a sua lista de partidas, com quatro situações para escolher (`src/Treino.tsx`). A lista do Bruno, que o celular recusa, está em `src/ListaDoBruno.tsx` |
+| 20 em diante | o mesmo comando, depois de trocar, no `mobile/index.ts`, o `Treino` pelo `AppDeVerdade` |
 
 ## O que os testes esperam do seu código
 
@@ -75,6 +76,7 @@ Os testes dizem se a aula passou. Para ver o resultado com os próprios olhos:
 - Na aula 16, o `Ranking` pede de novo quando o `jogo` muda ou quando passam `aCada` milissegundos da última resposta; uma função `carregar` nova, com o mesmo jogo, não é motivo.
 - Na aula 17, o `Clube` usa o seu cartão (aula 15) e o seu painel do ranking (aula 16), e o `Cadastro` confere o apelido no formato do contrato (`[a-z0-9_]{3,20}`). O roteador fica fora do `Clube`: `BrowserRouter` na página, `MemoryRouter` nos testes.
 - Na aula 18, a `PaginaDaPartida` usa os seus arquivos das aulas 8, 9, 11 e 12, e a rota `/partidas/:id` só existe quando o `Clube` recebe a prop `partidas`. Os testes de `tests/aula18/navegador.test.ts` abrem o site no Chromium do Playwright ou no Chrome da máquina; sem nenhum dos dois, são pulados.
+- Na aula 19, a `ListaDePartidas` só usa peças do React Native (`View`, `Text`, `Pressable`, `FlatList`): nada de `div`, `ul` ou `button`. O `mobile/metro.config.js`, que já vem pronto, deixa o app importar de `contracts/` e de `app/src/`.
 - Na aula 22, o celular guarda o marcador com o AsyncStorage (`@react-native-async-storage/async-storage`); os testes usam uma guarda na memória com a mesma forma.
 - Na aula 24, os avisos usam o `expo-notifications`; os testes trocam a notificação por uma função.
 - Na aula 27, o endereço da Arena vem do build: `VITE_ARENA` no site e `EXPO_PUBLIC_ARENA` no celular. Copie `.env.exemplo` para `.env`; o `.env` não vai para o Git.

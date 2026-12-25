@@ -13,7 +13,11 @@ export interface PropsDaLista {
  *  - tocar na linha chama aoAbrir(id).
  * Enquanto carrega pela primeira vez: "Carregando...". Lista vazia: "Nenhuma partida por aqui."
  * Se carregar falhar: "Não deu para carregar as partidas." e um botão "Tentar de novo".
- * Puxar para atualizar (refreshing e onRefresh da FlatList) carrega de novo.
+ * O botão volta para "Carregando..." enquanto tenta.
+ * Puxar para atualizar (refreshing e onRefresh da FlatList) carrega de novo, também com a lista vazia. Enquanto isso,
+ * a lista antiga fica na tela; se a atualização falhar, ela continua, com o aviso da falha em cima.
+ * Se carregar mudar, busque de novo; só vale a resposta da última busca (aula 16).
+ * Para ver no celular: npx expo start (o index.ts abre o Treino, com partidas de mentira).
  * Aula 25: as linhas e o botão têm pelo menos 44 de altura (height ou minHeight).
  */
 export function ListaDePartidas(props: PropsDaLista): ReactNode {
