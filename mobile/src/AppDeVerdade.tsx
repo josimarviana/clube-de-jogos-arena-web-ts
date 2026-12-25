@@ -7,7 +7,8 @@ import type { ReactNode } from "react";
  * Aula 23: a Arena de verdade. Pegue o endereço da Arena de process.env.EXPO_PUBLIC_ARENA
  * (aula 27: nada de chave nem senha aqui; só variáveis EXPO_PUBLIC_, que vão no pacote de qualquer jeito).
  * Use conectar() para ter o cliente e o acompanhar, e a TelaDeEntrada antes das partidas.
- * Aula 22: o AsyncStorage (@react-native-async-storage/async-storage) já tem a forma de uma Guarda.
+ * Aula 22: o AsyncStorage (@react-native-async-storage/async-storage) já tem a forma de uma Guarda. Embrulhe-o com
+ * emOrdem(), fora do componente, e passe a guarda ao App.
  */
 export function AppDeVerdade(): ReactNode {
   throw new Error("aula 20: escreva aqui");

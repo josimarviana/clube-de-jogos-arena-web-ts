@@ -24,8 +24,10 @@ export interface PropsDoMarcador {
  *    depois do fim, "Nova partida". Desfazer também volta de uma partida nova para a que acabou.
  *  - o toque duplo: depois de um toque aceito, os toques dos próximos pausa ms não fazem nada, em nenhum botão
  *    (o segundo toque pode cair noutro botão, que apareceu no lugar do primeiro). Com pausa={0}, todos valem.
- * Aula 22: com guarda, mostre "Carregando..." até carregarMarcador() responder e salve com salvarMarcador()
- * depois de cada mudança.
+ * Aula 22: com guarda, mostre "Carregando..." até carregarPassos() responder, e só então comece a salvar, com
+ * salvarPassos(), depois de cada mudança. Quem salva antes de ler escreve 0 a 0 por cima do placar.
+ * Se não der para ler ou para salvar, o marcador continua contando e mostra, com accessibilityRole="alert",
+ * "O placar não está sendo guardado neste celular.". Depois de uma leitura que falhou, não salve nada.
  * Aula 25: todo botão tem pelo menos 44 de altura (height ou minHeight) e, se disser a largura, 44 de largura.
  */
 export function MarcadorDeTruco(props: PropsDoMarcador): ReactNode {

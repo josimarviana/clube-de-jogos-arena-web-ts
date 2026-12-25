@@ -65,6 +65,7 @@ Os testes dizem se a aula passou. Para ver o resultado com os próprios olhos:
 | 19 | `cd mobile && npx expo start`, e abra no celular com o Expo Go: a sua lista de partidas, com quatro situações para escolher (`src/Treino.tsx`). A lista do Bruno, que o celular recusa, está em `src/ListaDoBruno.tsx` |
 | 20 em diante | o mesmo comando, depois de trocar, no `mobile/index.ts`, o `Treino` pelo `AppDeVerdade` |
 | 21 | o mesmo comando: o marcador de truco abre por um botão embaixo da lista. O marcador do Bruno, que soma o que o dedo manda, está em `src/truco/MarcadorDoBruno.tsx` |
+| 22 | o mesmo comando: marque uns pontos, feche o app e abra o marcador de novo. O do Bruno, que volta sempre 0 a 0, está em `src/guarda/MarcadorDoBrunoGuardado.tsx` |
 
 ## O que os testes esperam do seu código
 
@@ -79,7 +80,7 @@ Os testes dizem se a aula passou. Para ver o resultado com os próprios olhos:
 - Na aula 17, o `Clube` usa o seu cartão (aula 15) e o seu painel do ranking (aula 16), e o `Cadastro` confere o apelido no formato do contrato (`[a-z0-9_]{3,20}`). O roteador fica fora do `Clube`: `BrowserRouter` na página, `MemoryRouter` nos testes.
 - Na aula 18, a `PaginaDaPartida` usa os seus arquivos das aulas 8, 9, 11 e 12, e a rota `/partidas/:id` só existe quando o `Clube` recebe a prop `partidas`. Os testes de `tests/aula18/navegador.test.ts` abrem o site no Chromium do Playwright ou no Chrome da máquina; sem nenhum dos dois, são pulados.
 - Na aula 19, a `ListaDePartidas` só usa peças do React Native (`View`, `Text`, `Pressable`, `FlatList`): nada de `div`, `ul` ou `button`. O `mobile/metro.config.js`, que já vem pronto, deixa o app importar de `contracts/` e de `app/src/`.
-- Na aula 22, o celular guarda o marcador com o AsyncStorage (`@react-native-async-storage/async-storage`); os testes usam uma guarda na memória com a mesma forma.
+- Na aula 22, o celular guarda os passos do marcador com o AsyncStorage (`@react-native-async-storage/async-storage`), embrulhado no seu `emOrdem`; os testes usam uma guarda na memória com a mesma forma, que às vezes demora ou falha. A tela só grava depois de ler. O lance tocado sem rede espera na `FilaDeEnvio`, e o `entregarLance` confere em `GET /partidas/{id}/lances` se um 409 é o mesmo lance.
 - Na aula 24, os avisos usam o `expo-notifications`; os testes trocam a notificação por uma função.
 - Na aula 27, o endereço da Arena vem do build: `VITE_ARENA` no site e `EXPO_PUBLIC_ARENA` no celular. Copie `.env.exemplo` para `.env`; o `.env` não vai para o Git.
 

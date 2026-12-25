@@ -1,6 +1,7 @@
 // Aula 20: o app inteiro, com navegação em pilha (React Navigation). Aula 23: a partida ao vivo.
 import type { ReactNode } from "react";
 import type { Evento, Partida, ResumoDaPartida } from "../../contracts/api.ts";
+import type { Guarda } from "./guarda/guarda.ts";
 import type { ClienteDaTela } from "./TelaDaPartida.tsx";
 
 export interface ClienteDoApp extends ClienteDaTela {
@@ -22,7 +23,8 @@ export interface ClienteDoApp extends ClienteDaTela {
  * guarde as partidas abertas fora da tela (por exemplo, num Map dentro de um useState no App).
  * Aula 21: mais uma tela na pilha, "Marcador", com o MarcadorDeTruco, aberta por um botão "Marcador de truco"
  * embaixo da lista. O Voltar do celular traz a lista de volta.
+ * Aula 22: a guarda, quando vier, vai para o MarcadorDeTruco.
  */
-export function App(props: { cliente: ClienteDoApp }): ReactNode {
+export function App(props: { cliente: ClienteDoApp; guarda?: Guarda }): ReactNode {
   throw new Error("aula 20: escreva aqui");
 }
