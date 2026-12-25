@@ -58,13 +58,13 @@ export function Treino() {
 
 const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.noite },
-  alto: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 18 },
+  alto: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 8 },
   clube: { color: cores.ouro, fontSize: 12, fontWeight: "bold", letterSpacing: 1.5 },
   titulo: { color: cores.cartao, fontSize: 30, fontWeight: "bold", marginTop: 4 },
-  casos: { flexDirection: "row", flexWrap: "wrap", gap: 8, padding: 16, backgroundColor: cores.papel },
-  caso: { minHeight: 44, justifyContent: "center", paddingHorizontal: 14, borderWidth: 1, borderColor: cores.anil, borderRadius: 22 },
-  escolhido: { backgroundColor: cores.anil },
-  nome: { color: cores.anil },
+  casos: { flexDirection: "row", paddingHorizontal: 8 },
+  caso: { flex: 1, minHeight: 48, alignItems: "center", justifyContent: "center", borderBottomWidth: 3, borderBottomColor: cores.noite },
+  escolhido: { borderBottomColor: cores.ouro },
+  nome: { color: cores.lilas, fontSize: 14, textAlign: "center" },
   nomeEscolhido: { color: cores.cartao, fontWeight: "bold" },
   rodape: { padding: 16, textAlign: "center", color: cores.cartao },
 });
