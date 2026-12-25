@@ -1,7 +1,6 @@
 // Aula 22: o lance tocado sem rede. Como a fila o entrega à Arena, e o que fazer quando a Arena já tem aquele número.
 import type { EnvioDeLance } from "../../../contracts/arena.ts";
 import type { Evento, LanceJogado } from "../../../contracts/api.ts";
-import type { FilaDeEnvio } from "./filaDeEnvio.ts";
 
 export interface LanceNaFila { partida: string; envio: EnvioDeLance }
 
@@ -27,6 +26,6 @@ export function entregarLance(arena: ArenaDosLances): (item: LanceNaFila) => Pro
  * Tenta enviar os pendentes agora e cada vez que o app volta para a frente (AppState, do react-native, em "active").
  * Devolve a função que para de escutar.
  */
-export function enviarAoVoltar<T>(fila: FilaDeEnvio<T>): () => void {
+export function enviarAoVoltar(fila: { enviarPendentes: () => Promise<unknown> }): () => void {
   throw new Error("aula 22: escreva aqui");
 }

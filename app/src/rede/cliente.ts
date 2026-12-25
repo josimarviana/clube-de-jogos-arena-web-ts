@@ -1,6 +1,6 @@
 // Aula 12: o cliente HTTP da Arena. O token fica só na memória: nada de localStorage.
 import type { EnvioDeLance } from "../../../contracts/arena.ts";
-import type { Cadastro, Evento, Jogador, LinhaDoRanking, NovaPartida, Partida, Problema, ResumoDaPartida, DetalheDoTorneio, Inscricao, RodadaDoTorneio, Torneio } from "../../../contracts/api.ts";
+import type { Cadastro, Evento, Jogador, LanceJogado, LinhaDoRanking, NovaPartida, Partida, Problema, ResumoDaPartida, DetalheDoTorneio, Inscricao, RodadaDoTorneio, Torneio } from "../../../contracts/api.ts";
 
 /** Uma resposta de erro da Arena (application/problem+json). */
 export class ErroDaArena extends Error {
@@ -39,6 +39,8 @@ export class ClienteArena {
   partida(id: string): Promise<Partida> { throw new Error("aula 12: escreva aqui"); }
   criar(nova: NovaPartida): Promise<Partida> { throw new Error("aula 12: escreva aqui"); }
   jogar(id: string, envio: EnvioDeLance): Promise<Evento> { throw new Error("aula 12: escreva aqui"); }
+  /** Aula 23: GET /partidas/{id}/lances, para conferir um lance repetido (aula 22). */
+  lances(id: string): Promise<LanceJogado[]> { throw new Error("aula 23: escreva aqui"); }
   ranking(jogo: string): Promise<LinhaDoRanking[]> { throw new Error("aula 12: escreva aqui"); }
   // Aula 28: os torneios. GET /torneios, GET /torneios/{id}, POST /torneios/{id}/inscricoes, GET /torneios/{id}/rodadas.
   torneios(): Promise<Torneio[]> { throw new Error("aula 28: escreva aqui"); }

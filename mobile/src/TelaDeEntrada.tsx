@@ -10,6 +10,8 @@ export interface PropsDaEntrada {
  * Dois TextInput com accessibilityLabel "Apelido" e "Senha" (a senha com secureTextEntry, o apelido sem
  * correção nem maiúscula automática) e um botão "Entrar" (accessibilityRole="button").
  * Entrar chama entrar(apelido, senha); deu certo, aoEntrar(); deu errado, mostre "Apelido ou senha não conferem."
+ * A culpa nem sempre é da senha: num TypeError ou TempoEsgotado, mostre o mensagemDoErro (aula 11); num ErroDaArena com
+ * status de 500 em diante, "A Arena está com problemas. Tente daqui a pouco."
  * Enquanto espera a resposta, o botão fica desligado (accessibilityState={{ disabled: true }}) e não manda de novo.
  */
 export function TelaDeEntrada(props: PropsDaEntrada): ReactNode {

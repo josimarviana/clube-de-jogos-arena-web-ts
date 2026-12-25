@@ -1,13 +1,14 @@
 // Aula 20: o app inteiro, com navegação em pilha (React Navigation). Aula 23: a partida ao vivo.
 import type { ReactNode } from "react";
-import type { Evento, Partida, ResumoDaPartida } from "../../contracts/api.ts";
+import type { Partida, ResumoDaPartida } from "../../contracts/api.ts";
+import type { Acompanhar } from "./conexao.ts";
 import type { Guarda } from "./guarda/guarda.ts";
 import type { ClienteDaTela } from "./TelaDaPartida.tsx";
 
 export interface ClienteDoApp extends ClienteDaTela {
   partidas: () => Promise<ResumoDaPartida[]>;
   partida: (id: string) => Promise<Partida>;
-  acompanhar?: (partida: string, aoEvento: (e: Evento) => void) => () => void;   // aula 23
+  acompanhar?: Acompanhar;   // aula 23
 }
 
 /**
@@ -15,7 +16,8 @@ export interface ClienteDoApp extends ClienteDaTela {
  *  - "Partidas": a ListaDePartidas da aula 19 com cliente.partidas;
  *  - "Partida": a partida aberta, com o TabuleiroNativo do tamanho da tela (useWindowDimensions, no máximo 480),
  *    um texto "Sua vez" ou "Vez do adversário" e um botão "Voltar para as partidas".
- *    Na aula 23, esta tela passa a ser a TelaDaPartida, com cliente.jogar e cliente.acompanhar.
+ *    Na aula 23, esta tela passa a ser a TelaDaPartida, com o cliente, o cliente.acompanhar,
+ *    a partida guardada em inicial e o aoMudar para guardar cada partida nova.
  * Enquanto a partida não chega: "Carregando...". Se não abrir: "Não deu para abrir a partida." e um botão "Tentar de novo".
  * O Voltar do celular faz o mesmo que o botão. A lista fica embaixo: voltar não busca a lista outra vez.
  * Dois toques rápidos na mesma linha abrem uma partida só.
