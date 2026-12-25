@@ -1,10 +1,11 @@
 // Aula 19, pronto: a sua ListaDePartidas com uma Arena de mentira, para ver cada caso no celular.
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StatusBar, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import type { ResumoDaPartida } from "../../contracts/api.ts";
 import type { Jogo } from "../../contracts/arena.ts";
 import { ListaDePartidas } from "./ListaDePartidas";
+import { cores } from "./tema.ts";
 
 const mesa = (id: number, jogo: Jogo, ...apelidos: string[]): ResumoDaPartida => ({
   id: "treino-" + id, jogo,
@@ -34,13 +35,17 @@ export function Treino() {
   const [aberta, setAberta] = useState("");
   return (
     <SafeAreaProvider>
+      <StatusBar barStyle="light-content" />
       <SafeAreaView style={estilos.tela}>
-        <Text style={estilos.titulo}>Partidas</Text>
+        <View style={estilos.alto}>
+          <Text style={estilos.clube}>CLUBE DE JOGOS DO CÓRREGO RICO</Text>
+          <Text accessibilityRole="header" style={estilos.titulo}>Partidas</Text>
+        </View>
         <View style={estilos.casos}>
           {(Object.keys(casos) as Caso[]).map(c => (
             <Pressable key={c} accessibilityRole="button" accessibilityState={{ selected: c === caso }}
               onPress={() => { setCaso(c); setAberta(""); }} style={[estilos.caso, c === caso && estilos.escolhido]}>
-              <Text>{c}</Text>
+              <Text style={[estilos.nome, c === caso && estilos.nomeEscolhido]}>{c}</Text>
             </Pressable>
           ))}
         </View>
@@ -52,10 +57,14 @@ export function Treino() {
 }
 
 const estilos = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: "#ffffff" },
-  titulo: { fontSize: 28, fontWeight: "bold", padding: 16 },
-  casos: { flexDirection: "row", flexWrap: "wrap", gap: 8, paddingHorizontal: 16, paddingBottom: 12 },
-  caso: { minHeight: 44, justifyContent: "center", paddingHorizontal: 12, borderWidth: 1, borderColor: "#6b66c9", borderRadius: 22 },
-  escolhido: { backgroundColor: "#dedcf7" },
-  rodape: { padding: 16, textAlign: "center" },
+  tela: { flex: 1, backgroundColor: cores.noite },
+  alto: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 18 },
+  clube: { color: cores.ouro, fontSize: 12, fontWeight: "bold", letterSpacing: 1.5 },
+  titulo: { color: cores.cartao, fontSize: 30, fontWeight: "bold", marginTop: 4 },
+  casos: { flexDirection: "row", flexWrap: "wrap", gap: 8, padding: 16, backgroundColor: cores.papel },
+  caso: { minHeight: 44, justifyContent: "center", paddingHorizontal: 14, borderWidth: 1, borderColor: cores.anil, borderRadius: 22 },
+  escolhido: { backgroundColor: cores.anil },
+  nome: { color: cores.anil },
+  nomeEscolhido: { color: cores.cartao, fontWeight: "bold" },
+  rodape: { padding: 16, textAlign: "center", color: cores.cartao },
 });

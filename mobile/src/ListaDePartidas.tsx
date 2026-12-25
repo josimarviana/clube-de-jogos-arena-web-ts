@@ -16,6 +16,7 @@ export interface PropsDaLista {
  * O botão volta para "Carregando..." enquanto tenta.
  * Puxar para atualizar (refreshing e onRefresh da FlatList) carrega de novo, também com a lista vazia. Enquanto isso,
  * a lista antiga fica na tela; se a atualização falhar, ela continua, com o aviso da falha em cima.
+ * As cores do clube estão no tema.ts; os testes não olham o estilo.
  * Se carregar mudar, busque de novo; só vale a resposta da última busca (aula 16).
  * Para ver no celular: npx expo start (o index.ts abre o Treino, com partidas de mentira).
  * Aula 25: as linhas e o botão têm pelo menos 44 de altura (height ou minHeight).
