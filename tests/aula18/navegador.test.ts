@@ -1,5 +1,6 @@
 // @vitest-environment node
 // Aula 18: o site aberto num navegador de verdade, com o Vite servindo o seu código.
+// A entrada é sempre a de mentira (ver-clube.tsx), mesmo depois que o main.tsx falar com a Arena, na aula 27.
 // Sem navegador na máquina, os testes são pulados; no CI, ele é instalado (npx playwright install chromium).
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { fileURLToPath } from "node:url";
@@ -15,7 +16,8 @@ beforeAll(async () => {
   navegador = await chromium.launch().catch(() => chromium.launch({ channel: "chrome" })).catch(() => null);   // o do Playwright ou o Chrome da máquina
   if (!navegador) return;
   const { createServer } = await import("vite");
-  servidor = await createServer({ root: APP, configFile: false, logLevel: "silent", server: { port: 0, host: "127.0.0.1" } });
+  servidor = await createServer({ root: APP, configFile: false, logLevel: "silent", server: { port: 0, host: "127.0.0.1" },
+    plugins: [{ name: "clube-de-mentira", transformIndexHtml: { order: "pre", handler: h => h.replace("/src/main.tsx", "/src/paginas/ver-clube.tsx") } }] });
   await servidor.listen();
   base = servidor.resolvedUrls!.local[0]!;
 }, 60_000);
