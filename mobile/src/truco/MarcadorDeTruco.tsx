@@ -6,6 +6,7 @@ import type { RegrasDoMarcador } from "./marcador.ts";
 export interface PropsDoMarcador {
   regras?: Partial<RegrasDoMarcador>;
   nomes?: readonly [string, string];   // padrão: ["Nós", "Eles"]
+  pausa?: number;                      // padrão: 400 ms; um toque antes disso, depois de outro, não vale
   guarda?: Guarda;                     // aula 22: com guarda, o placar volta depois de fechar o app
 }
 
@@ -20,7 +21,9 @@ export interface PropsDoMarcador {
  *      "Nós: aceitar" e "Nós: correr" quando ela pode responder (a um pedido ou na mão de onze dela);
  *      "Nós: ganhou a mão" quando não há pedido nem decisão de mão de onze;
  *    e mais "Empatou" (nas mesmas horas do "ganhou a mão"), "Desfazer" (quando há o que desfazer) e,
- *    depois do fim, "Nova partida".
+ *    depois do fim, "Nova partida". Desfazer também volta de uma partida nova para a que acabou.
+ *  - o toque duplo: depois de um toque aceito, os toques dos próximos pausa ms não fazem nada, em nenhum botão
+ *    (o segundo toque pode cair noutro botão, que apareceu no lugar do primeiro). Com pausa={0}, todos valem.
  * Aula 22: com guarda, mostre "Carregando..." até carregarMarcador() responder e salve com salvarMarcador()
  * depois de cada mudança.
  * Aula 25: todo botão tem pelo menos 44 de altura (height ou minHeight) e, se disser a largura, 44 de largura.

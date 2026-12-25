@@ -69,7 +69,7 @@ describe("o leitor de tela no tabuleiro", () => {
 
 describe("botões de 44 pontos e letra do tamanho que a pessoa escolheu", () => {
   const telas: [string, () => ReactElement][] = [
-    ["o marcador", () => <MarcadorDeTruco />],
+    ["o marcador", () => <MarcadorDeTruco pausa={0} />],
     ["a entrada", () => <TelaDeEntrada entrar={async () => {}} aoEntrar={() => {}} />],
     ["a lista", () => <ListaDePartidas carregar={async () => [partida]} aoAbrir={() => {}} />],
     ["a lista sem rede", () => <ListaDePartidas carregar={async () => { throw new Error("sem rede"); }} aoAbrir={() => {}} />],
@@ -81,7 +81,7 @@ describe("botões de 44 pontos e letra do tamanho que a pessoa escolheu", () => 
     confereLetra();
   });
   test("o marcador no meio de um truco e no fim", async () => {
-    await render(<MarcadorDeTruco />);
+    await render(<MarcadorDeTruco pausa={0} />);
     await fireEvent.press(screen.getByLabelText("Nós: Truco!"));
     confereBotoes("marcador com truco");
     await fireEvent.press(screen.getByLabelText("Eles: Seis!"));
@@ -106,7 +106,7 @@ describe("o que muda na tela é anunciado", () => {
     expect((await screen.findByTestId("situacao")).props.accessibilityLiveRegion).toBe("polite");
   });
   test("quanto vale a mão no marcador", async () => {
-    await render(<MarcadorDeTruco />);
+    await render(<MarcadorDeTruco pausa={0} />);
     expect(screen.getByTestId("valor").props.accessibilityLiveRegion).toBe("polite");
   });
 });

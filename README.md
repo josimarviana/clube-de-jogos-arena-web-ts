@@ -64,6 +64,7 @@ Os testes dizem se a aula passou. Para ver o resultado com os próprios olhos:
 | 27 e 28 | `npm run dev` e abra <http://localhost:5173>: o cliente web completo, ligado à Arena do livro 4 |
 | 19 | `cd mobile && npx expo start`, e abra no celular com o Expo Go: a sua lista de partidas, com quatro situações para escolher (`src/Treino.tsx`). A lista do Bruno, que o celular recusa, está em `src/ListaDoBruno.tsx` |
 | 20 em diante | o mesmo comando, depois de trocar, no `mobile/index.ts`, o `Treino` pelo `AppDeVerdade` |
+| 21 | o mesmo comando: o marcador de truco abre por um botão embaixo da lista. O marcador do Bruno, que soma o que o dedo manda, está em `src/truco/MarcadorDoBruno.tsx` |
 
 ## O que os testes esperam do seu código
 

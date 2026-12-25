@@ -20,6 +20,8 @@ export interface ClienteDoApp extends ClienteDaTela {
  * Dois toques rápidos na mesma linha abrem uma partida só.
  * Voltar e abrir a mesma partida de novo mostra a partida na hora, sem "Carregando..." e sem pedir ao cliente outra vez:
  * guarde as partidas abertas fora da tela (por exemplo, num Map dentro de um useState no App).
+ * Aula 21: mais uma tela na pilha, "Marcador", com o MarcadorDeTruco, aberta por um botão "Marcador de truco"
+ * embaixo da lista. O Voltar do celular traz a lista de volta.
  */
 export function App(props: { cliente: ClienteDoApp }): ReactNode {
   throw new Error("aula 20: escreva aqui");

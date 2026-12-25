@@ -35,7 +35,7 @@ describe("o placar guardado", () => {
 describe("a tela com a guarda", () => {
   test("o placar volta depois de fechar e abrir o app", async () => {
     const g = guardaNaMemoria();
-    const primeira = await render(<MarcadorDeTruco guarda={g} />);
+    const primeira = await render(<MarcadorDeTruco pausa={0} guarda={g} />);
     await fireEvent.press(await screen.findByLabelText("Nós: ganhou a mão"));
     await fireEvent.press(screen.getByLabelText("Eles: Truco!"));
     await fireEvent.press(screen.getByLabelText("Nós: aceitar"));
@@ -43,24 +43,24 @@ describe("a tela com a guarda", () => {
     expect(screen.getByTestId("pontos-1")).toHaveTextContent("3");
     await primeira.unmount();
 
-    await render(<MarcadorDeTruco guarda={g} />);
+    await render(<MarcadorDeTruco pausa={0} guarda={g} />);
     expect(await screen.findByTestId("pontos-1")).toHaveTextContent("3");
     expect(screen.getByTestId("pontos-0")).toHaveTextContent("1");
   });
   test("mostra Carregando... enquanto a guarda não responde", async () => {
     let soltar = (_: string | null) => {};
     const lenta = { ...guardaNaMemoria(), getItem: () => new Promise<string | null>(ok => { soltar = ok; }) };
-    await render(<MarcadorDeTruco guarda={lenta} />);
+    await render(<MarcadorDeTruco pausa={0} guarda={lenta} />);
     expect(screen.getByText("Carregando...")).toBeTruthy();
     soltar(null);
     expect(await screen.findByTestId("pontos-0")).toHaveTextContent("0");
   });
   test("o pedido de truco no ar também volta", async () => {
     const g = guardaNaMemoria();
-    const primeira = await render(<MarcadorDeTruco guarda={g} />);
+    const primeira = await render(<MarcadorDeTruco pausa={0} guarda={g} />);
     await fireEvent.press(await screen.findByLabelText("Nós: Truco!"));
     await primeira.unmount();
-    await render(<MarcadorDeTruco guarda={g} />);
+    await render(<MarcadorDeTruco pausa={0} guarda={g} />);
     expect(await screen.findByTestId("valor")).toHaveTextContent("Truco! Esperando resposta");
   });
 });

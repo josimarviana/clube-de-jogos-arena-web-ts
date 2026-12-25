@@ -1,9 +1,11 @@
 // Aula 21: o marcador de truco. As partidas do fixture foram jogadas pelo juiz de truco da Arena;
 // o seu marcador tem de chegar ao mesmo placar depois de cada truco, aceite, corrida e mão.
-import { describe, expect, test } from "@jest/globals";
-import { fireEvent, render, screen } from "@testing-library/react-native";
+import { afterEach, describe, expect, jest, test } from "@jest/globals";
+import { BackHandler } from "react-native";
+import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { marcar, nomeDoPedido, novoMarcador, proximoPedido, type EventoDoMarcador, type Marcador } from "../../src/truco/marcador.ts";
 import { MarcadorDeTruco } from "../../src/truco/MarcadorDeTruco.tsx";
+import { App } from "../../src/App";
 import { lerFixture } from "../apoio/fixtures.ts";
 
 type Passo = EventoDoMarcador & { pontos: [number, number] };
@@ -115,6 +117,18 @@ describe("as regras do truco", () => {
     expect(m.decideOnze).toBe(0);
     expect(marcar(m, { tipo: "correr", dupla: 0 }).pontos).toEqual([10, 2]);
   });
+  test("sem pedido no ar, ninguém aceita nem corre; com pedido, a mão não empata", () => {
+    const m = novoMarcador();
+    for (const e of [{ tipo: "aceitar", dupla: 0 }, { tipo: "correr", dupla: 1 }] as EventoDoMarcador[]) expect(marcar(m, e)).toBe(m);
+    const pedido = marcar(m, { tipo: "trucar", dupla: 0 });
+    expect(marcar(pedido, { tipo: "empatou" })).toBe(pedido);
+  });
+  test("correr do primeiro truco dá só a mão, e correr do nove dá seis", () => {
+    const truco = aplicar(novoMarcador(), { tipo: "trucar", dupla: 0 }, { tipo: "correr", dupla: 1 });
+    expect(truco.pontos).toEqual([1, 0]);
+    const nove = aplicar(novoMarcador(), { tipo: "trucar", dupla: 0 }, { tipo: "trucar", dupla: 1 }, { tipo: "trucar", dupla: 0 }, { tipo: "correr", dupla: 1 });
+    expect(nove.pontos).toEqual([6, 0]);
+  });
   test("marcar não muda o marcador de antes", () => {
     const m = novoMarcador();
     const copia = JSON.stringify(m);
@@ -127,7 +141,7 @@ describe("as regras do truco", () => {
 describe("a tela do marcador", () => {
   const tocar = (rotulo: string) => fireEvent.press(screen.getByLabelText(rotulo));
   test("conta as mãos e mostra quanto vale", async () => {
-    await render(<MarcadorDeTruco />);
+    await render(<MarcadorDeTruco pausa={0} />);
     expect(screen.getByTestId("pontos-0")).toHaveTextContent("0");
     expect(screen.getByTestId("valor")).toHaveTextContent("A mão vale 1");
     await tocar("Nós: ganhou a mão");
@@ -138,7 +152,7 @@ describe("a tela do marcador", () => {
     expect(screen.getByLabelText("Eles: 1 ponto")).toBeTruthy();
   });
   test("truco, seis e aceite pelos botões", async () => {
-    await render(<MarcadorDeTruco />);
+    await render(<MarcadorDeTruco pausa={0} />);
     await tocar("Eles: Truco!");
     expect(screen.getByTestId("valor")).toHaveTextContent("Truco! Esperando resposta");
     expect(screen.queryByLabelText("Nós: ganhou a mão")).toBeNull();
@@ -150,7 +164,7 @@ describe("a tela do marcador", () => {
     expect(screen.getByTestId("pontos-1")).toHaveTextContent("6");
   });
   test("desfazer volta um passo", async () => {
-    await render(<MarcadorDeTruco />);
+    await render(<MarcadorDeTruco pausa={0} />);
     expect(screen.queryByLabelText("Desfazer")).toBeNull();
     await tocar("Nós: ganhou a mão");
     await tocar("Eles: Truco!");
@@ -160,7 +174,7 @@ describe("a tela do marcador", () => {
     expect(screen.getByTestId("pontos-0")).toHaveTextContent("0");
   });
   test("com outros nomes, até o fim e a nova partida", async () => {
-    await render(<MarcadorDeTruco nomes={["Ana e Bia", "Caio e Duda"]} />);
+    await render(<MarcadorDeTruco pausa={0} nomes={["Ana e Bia", "Caio e Duda"]} />);
     await tocar("Ana e Bia: Truco!");
     await tocar("Caio e Duda: Seis!");
     await tocar("Ana e Bia: Nove!");
@@ -172,4 +186,93 @@ describe("a tela do marcador", () => {
     await tocar("Nova partida");
     expect(screen.getByTestId("pontos-1")).toHaveTextContent("0");
   });
+  test("a mão de onze e a mão de ferro mudam os botões", async () => {
+    await render(<MarcadorDeTruco pausa={0} />);
+    for (let i = 0; i < 11; i++) await tocar("Nós: ganhou a mão");
+    expect(screen.getByTestId("valor")).toHaveTextContent("Mão de onze");
+    for (const some of ["Nós: Truco!", "Eles: Truco!", "Eles: aceitar", "Nós: ganhou a mão", "Empatou"]) expect(screen.queryByLabelText(some)).toBeNull();
+    await tocar("Nós: correr");
+    expect(screen.getByTestId("pontos-1")).toHaveTextContent("1");
+    for (let i = 0; i < 10; i++) await tocar("Nós: correr");
+    expect(screen.getByTestId("valor")).toHaveTextContent("Mão de ferro: vale 1");
+    expect(screen.queryByLabelText("Nós: Truco!")).toBeNull();
+    expect(screen.getByLabelText("Eles: ganhou a mão")).toBeTruthy();
+  });
+  test("empatou: outra mão, e o placar fica", async () => {
+    await render(<MarcadorDeTruco pausa={0} />);
+    await tocar("Nós: Truco!");
+    expect(screen.queryByLabelText("Empatou")).toBeNull();
+    await tocar("Eles: aceitar");
+    await tocar("Empatou");
+    expect(screen.getByTestId("valor")).toHaveTextContent("A mão vale 1");
+    expect(screen.getByTestId("pontos-0")).toHaveTextContent("0");
+  });
+  test("depois do fim, só Nova partida e Desfazer, e a partida que acabou não se perde", async () => {
+    await render(<MarcadorDeTruco pausa={0} regras={{ pontosPorMao: 2, meta: 4 }} />);
+    await tocar("Eles: ganhou a mão");
+    await tocar("Eles: ganhou a mão");
+    expect(screen.getByTestId("valor")).toHaveTextContent("Fim: vitória de Eles");
+    expect(screen.getAllByRole("button")).toHaveLength(2);
+    await tocar("Nova partida");
+    expect(screen.getByTestId("valor")).toHaveTextContent("A mão vale 2");      // com as mesmas regras
+    await tocar("Desfazer");
+    expect(screen.getByTestId("pontos-1")).toHaveTextContent("4");
+    for (let i = 0; i < 2; i++) await tocar("Desfazer");
+    expect(screen.getByTestId("pontos-1")).toHaveTextContent("0");
+    expect(screen.queryByLabelText("Desfazer")).toBeNull();
+  });
+});
+
+describe("o dedo que toca duas vezes", () => {
+  const tocar = (rotulo: string) => fireEvent.press(screen.getByLabelText(rotulo));
+  const esperar = (ms: number) => act(async () => { await new Promise(ok => setTimeout(ok, ms)); });
+  test("dois toques rápidos no mesmo botão contam uma mão; passada a pausa, contam outra", async () => {
+    await render(<MarcadorDeTruco pausa={400} />);
+    await tocar("Nós: ganhou a mão");
+    await tocar("Nós: ganhou a mão");
+    expect(screen.getByTestId("pontos-0")).toHaveTextContent("1");
+    await esperar(450);
+    await tocar("Nós: ganhou a mão");
+    expect(screen.getByTestId("pontos-0")).toHaveTextContent("2");
+  });
+  test("o segundo toque não vale no botão que apareceu no lugar do primeiro", async () => {
+    await render(<MarcadorDeTruco />);
+    await tocar("Nós: Truco!");
+    await esperar(450);
+    await tocar("Eles: aceitar");
+    await tocar("Eles: ganhou a mão");
+    expect(screen.getByTestId("pontos-1")).toHaveTextContent("0");
+    expect(screen.getByTestId("valor")).toHaveTextContent("A mão vale 3");
+  });
+  test("desfazer duas vezes, rápido, volta um passo só", async () => {
+    await render(<MarcadorDeTruco />);
+    for (let i = 0; i < 2; i++) { await tocar("Eles: ganhou a mão"); await esperar(450); }
+    await tocar("Desfazer");
+    await tocar("Desfazer");
+    expect(screen.getByTestId("pontos-1")).toHaveTextContent("1");
+  });
+});
+
+describe("o marcador no app", () => {
+  afterEach(() => { jest.restoreAllMocks(); });
+  type Ouvinte = Parameters<typeof BackHandler.addEventListener>[1];
+  test("abre pelo botão embaixo da lista, e o Voltar do celular traz a lista de volta", async () => {
+    const inscritos = new Set<Ouvinte>();
+    jest.spyOn(BackHandler, "addEventListener").mockImplementation((_, f) => {
+      inscritos.add(f);
+      return { remove: () => { inscritos.delete(f); } };
+    });
+    const partidas = jest.fn(async () => []);
+    const naoUsa = async () => { throw new Error("o marcador não fala com a Arena"); };
+    await render(<App cliente={{ partidas, partida: naoUsa, jogar: naoUsa }} />);
+    await fireEvent.press(await screen.findByRole("button", { name: "Marcador de truco" }));
+    await tocarNoApp("Nós: ganhou a mão");
+    expect(screen.getByTestId("pontos-0")).toHaveTextContent("1");
+    let cuidou = false;
+    await act(async () => { cuidou = [...inscritos].reverse().some(f => f({} as never)); });
+    expect(cuidou).toBe(true);
+    expect(await screen.findByRole("button", { name: "Marcador de truco" })).toBeTruthy();
+    expect(partidas).toHaveBeenCalledTimes(1);
+  });
+  const tocarNoApp = async (rotulo: string) => fireEvent.press(await screen.findByLabelText(rotulo));
 });
