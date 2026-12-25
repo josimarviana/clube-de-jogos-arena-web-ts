@@ -15,8 +15,11 @@ export interface ClienteDoApp extends ClienteDaTela {
  *  - "Partida": a partida aberta, com o TabuleiroNativo do tamanho da tela (useWindowDimensions, no máximo 480),
  *    um texto "Sua vez" ou "Vez do adversário" e um botão "Voltar para as partidas".
  *    Na aula 23, esta tela passa a ser a TelaDaPartida, com cliente.jogar e cliente.acompanhar.
+ * Enquanto a partida não chega: "Carregando...". Se não abrir: "Não deu para abrir a partida." e um botão "Tentar de novo".
+ * O Voltar do celular faz o mesmo que o botão. A lista fica embaixo: voltar não busca a lista outra vez.
+ * Dois toques rápidos na mesma linha abrem uma partida só.
  * Voltar e abrir a mesma partida de novo mostra a partida na hora, sem "Carregando..." e sem pedir ao cliente outra vez:
- * guarde as partidas abertas fora da tela (por exemplo, num Map dentro de um useRef no App).
+ * guarde as partidas abertas fora da tela (por exemplo, num Map dentro de um useState no App).
  */
 export function App(props: { cliente: ClienteDoApp }): ReactNode {
   throw new Error("aula 20: escreva aqui");

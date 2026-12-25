@@ -18,6 +18,7 @@ export interface PropsDaTela {
 
 /**
  * Sem partida ainda: "Carregando..." e cliente.partida(id).
+ * Se ela não vier: "Não deu para abrir a partida." e um botão "Tentar de novo" (aula 20).
  * Com a partida:
  *  - o TabuleiroNativo da aula 20 com largura = mínimo entre (largura da tela - 16) e 480 (useWindowDimensions);
  *  - um Text testID="situacao" com accessibilityLiveRegion="polite":
