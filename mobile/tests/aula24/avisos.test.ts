@@ -88,6 +88,59 @@ describe("é a sua vez", () => {
   });
 });
 
+describe("o aviso que ficou velho", () => {
+  const andamento = (numero: number) => ({ ...partida, numero, situacao: { terminou: false, vencedores: [] } });
+  test("um lance que já teve resposta conta como visto, e não avisa", async () => {
+    const { a, avisos } = await avisador();
+    for (const e of eventos.slice(0, 6)) await a.receber(andamento(6), e);
+    expect(avisos.map(x => x.id)).toEqual(["p1:6:sua-vez"]);
+    expect(a.jaViu("p1", 6)).toBe(true);
+    expect(a.jaViu("p1", 7)).toBe(false);
+    expect(a.jaViu("p2", 1)).toBe(false);
+  });
+  test("o último lance e o fim chegam juntos: só o fim avisa", async () => {
+    const { a, avisos } = await avisador();
+    const acabou = { ...partida, numero: 2, situacao: { terminou: true, vencedores: [1 as const] } };
+    await a.receber(acabou, eventos[1]!);
+    await a.receber(acabou, { ...fim, numero: 3, situacao: acabou.situacao });
+    expect(avisos.map(x => x.corpo)).toEqual(["Você perdeu."]);
+  });
+  test("você jogou, até em outro aparelho: o aviso da partida sai da bandeja", async () => {
+    const retirar = jest.fn<(p: string) => void>();
+    const a = await Avisador.abrir({ notificar: () => {}, retirar });
+    await a.receber(partida, eventos[1]!);
+    expect(retirar).not.toHaveBeenCalled();
+    await a.receber(partida, eventos[2]!);
+    expect(retirar.mock.calls).toEqual([["p1"]]);
+  });
+  test("abrir a partida tira o aviso dela; sair não tira nada", async () => {
+    const retirar = jest.fn((_p: string) => { throw new Error("o sistema não deixou"); });
+    const a = await Avisador.abrir({ notificar: () => {}, retirar });
+    a.olhando("p2");
+    a.olhando(null);
+    expect(retirar.mock.calls).toEqual([["p2"]]);
+  });
+});
+
+describe("de quem é o aviso", () => {
+  test("no celular emprestado, cada apelido tem os seus vistos", async () => {
+    const guarda = guardaNaMemoria();
+    const avisos: string[] = [];
+    const notificar = (x: Aviso) => { avisos.push(x.id); };
+    const daAna = await Avisador.abrir({ notificar, guarda, apelido: "ana" });
+    await daAna.receber(partida, eventos[1]!);
+    const daCarla = await Avisador.abrir({ notificar, guarda, apelido: "carla" });
+    expect(daCarla.jaViu("p1", 2)).toBe(false);
+    const daAnaDeNovo = await Avisador.abrir({ notificar, guarda, apelido: "ana" });
+    expect(daAnaDeNovo.jaViu("p1", 2)).toBe(true);
+  });
+  test.each(["não é JSON", "[1,2]", "null"])("uma guarda estragada (%s) não impede de avisar", async texto => {
+    const { a, avisos } = await avisador(guardaNaMemoria({ [CHAVE_DOS_AVISOS]: texto }));
+    await a.receber(partida, eventos[1]!);
+    expect(avisos).toHaveLength(1);
+  });
+});
+
 describe("o fim da partida", () => {
   test("um aviso só, com o resultado", async () => {
     const { a, avisos } = await avisador();

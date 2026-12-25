@@ -8,6 +8,8 @@ import type { ReactNode } from "react";
  * (aula 27: nada de chave nem senha aqui; só variáveis EXPO_PUBLIC_, que vão no pacote de qualquer jeito).
  * Use conectar() para ter o cliente e o acompanhar, e a TelaDeEntrada antes das partidas. Ao entrar, abra o Correio
  * com o apelido, ligue-o e monte o cliente do App com o clienteDoApp(). No aoSairDaSessao, volte à TelaDeEntrada.
+ * Aula 24: chame prepararAvisos() fora do componente. Ao entrar, abra o Avisador com o notificar, o retirar, a guarda e o
+ * apelido, crie a Vigia, passe-a ao clienteDoApp() e entregue os avisos ao App. Ao sair da sessão, pare a vigia.
  * Aula 22: o AsyncStorage (@react-native-async-storage/async-storage) já tem a forma de uma Guarda. Embrulhe-o com
  * emOrdem(), fora do componente, e passe a guarda ao App.
  */

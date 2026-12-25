@@ -67,6 +67,7 @@ Os testes dizem se a aula passou. Para ver o resultado com os próprios olhos:
 | 21 | o mesmo comando: o marcador de truco abre por um botão embaixo da lista. O marcador do Bruno, que soma o que o dedo manda, está em `src/truco/MarcadorDoBruno.tsx` |
 | 22 | o mesmo comando: marque uns pontos, feche o app e abra o marcador de novo. O do Bruno, que volta sempre 0 a 0, está em `src/guarda/MarcadorDoBrunoGuardado.tsx` |
 | 23 | troque, no `mobile/index.ts`, o que abre por `TreinoDaFinal`, de `./src/final/TreinoDaFinal`: a final contra uma Carla de mentira, na tela do Bruno e na sua, com um contador de pedidos e um botão que tira o sinal. Para jogar na Arena do livro 4, use o `AppDeVerdade` e diga onde ela está: `EXPO_PUBLIC_ARENA=http://192.168.0.10:8080/api/v1 npx expo start`, com o IP do computador |
+| 24 | troque, no `mobile/index.ts`, o que abre por `TreinoDosAvisos`, de `./src/avisos/TreinoDosAvisos`: a bandeja de avisos com três partidas em trinta segundos, do jeito do Bruno e do seu. O aviso de verdade, no alto do celular, sai no `AppDeVerdade` |
 
 ## O que os testes esperam do seu código
 
@@ -83,7 +84,7 @@ Os testes dizem se a aula passou. Para ver o resultado com os próprios olhos:
 - Na aula 19, a `ListaDePartidas` só usa peças do React Native (`View`, `Text`, `Pressable`, `FlatList`): nada de `div`, `ul` ou `button`. O `mobile/metro.config.js`, que já vem pronto, deixa o app importar de `contracts/` e de `app/src/`.
 - Na aula 22, o celular guarda os passos do marcador com o AsyncStorage (`@react-native-async-storage/async-storage`), embrulhado no seu `emOrdem`; os testes usam uma guarda na memória com a mesma forma, que às vezes demora ou falha. A tela só grava depois de ler. O lance tocado sem rede espera na `FilaDeEnvio`, e o `entregarLance` confere em `GET /partidas/{id}/lances` se um 409 é o mesmo lance.
 - Na aula 23, o app usa o `ClienteArena` e o `acompanhar` do site, que ganham `lances`, `esperaMaximaMs`, `sortear` e `aoLigar`. O `conectar` fecha a conexão em segundo plano e, na volta, pede só o que perdeu. O `usePartidaAoVivo` pede a partida só quando há novidade. O lance passa pelo `Correio`, com uma fila por apelido.
-- Na aula 24, os avisos usam o `expo-notifications`; os testes trocam a notificação por uma função.
+- Na aula 24, só o `avisos/celular.ts` importa o `expo-notifications`, e os testes trocam esse pacote por um falso. O `Avisador` decide se um evento vira aviso, a `Vigia` ouve até cinco partidas suas, e o `ConviteDeAviso` pede a permissão depois que você joga e passa a vez. Com o app no bolso a conexão está fechada, e o aviso local não sai: isso pede o push, que parte do servidor.
 - Na aula 27, o endereço da Arena vem do build: `VITE_ARENA` no site e `EXPO_PUBLIC_ARENA` no celular. Copie `.env.exemplo` para `.env`; o `.env` não vai para o Git.
 
 ## A CI
