@@ -1,9 +1,10 @@
-// Aula 26: a tela da partida num celular pequeno e num grande. O tabuleiro cabe, as casas são iguais, a situação aparece.
+// Aula 26: a tela da partida num celular pequeno e num grande, e o tabuleiro em toda largura entre 280 e 480 pontos.
 import { afterEach, describe, expect, test } from "@jest/globals";
 import { Dimensions, StyleSheet } from "react-native";
 import { render, screen } from "@testing-library/react-native";
 import type { EstadoDamas } from "../../../contracts/arena.ts";
 import type { Partida } from "../../../contracts/api.ts";
+import { TabuleiroNativo } from "../../src/TabuleiroNativo.tsx";
 import { TelaDaPartida } from "../../src/TelaDaPartida.tsx";
 
 const estado: EstadoDamas = { jogo: "damas", vez: 0,
@@ -39,4 +40,16 @@ describe.each([
     expect(lado).toBeGreaterThanOrEqual(36);
     expect(screen.getByTestId("situacao")).toHaveTextContent("Sua vez");
   });
+});
+
+test("em toda largura, de 280 a 480 pontos, as oito colunas cabem e sobram menos de 8 pontos", async () => {
+  const em = (largura: number) => <TabuleiroNativo estado={estado} largura={largura} aoLance={() => {}} />;
+  const tela = await render(em(280));
+  const erradas: number[] = [];
+  for (let largura = 280; largura <= 480; largura += 0.5) {
+    await tela.rerender(em(largura));
+    const sobra = largura - 8 * (medida(screen.getByTestId("casa-32")).width as number);
+    if (!(sobra >= 0 && sobra < 8)) erradas.push(largura);
+  }
+  expect(erradas).toEqual([]);
 });
