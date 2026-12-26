@@ -61,7 +61,8 @@ Os testes dizem se a aula passou. Para ver o resultado com os próprios olhos:
 | 16 | `npm run dev` e abra <http://localhost:5173/ranking.html>: o ranking que pisca a cada segundo, na tela do Bruno, e o seu, com a Arena que demora e que sai do ar |
 | 17 | `npm run dev` e abra <http://localhost:5173/bruno.html>, o site do Bruno, e <http://localhost:5173>, o seu, com um endereço para cada tela e uma Arena de mentira |
 | 18 | `npm run dev` e abra <http://localhost:5173/partida.html>, a partida do Bruno, e <http://localhost:5173/partidas/treino>, a sua, contra uma Carla de mentira |
-| 27 e 28 | `npm run dev` e abra <http://localhost:5173>: o cliente web completo, ligado à Arena do livro 4 |
+| 27 | com a Arena do livro 4 no ar na porta 8080: copie `.env.exemplo` para `.env`, rode `npm run build` e `npm run previa` e abra <http://localhost:4173>: o pacote que vai para o servidor, ligado à Arena. O `npm run dev` faz o mesmo em <http://localhost:5173>, sem gerar o pacote |
+| 27, no servidor | `publicar/nginx.conf` é a configuração do servidor que entrega o site e repassa `/api` e `/ws` à Arena |
 | 19 | `cd mobile && npx expo start`, e abra no celular com o Expo Go: a sua lista de partidas, com quatro situações para escolher (`src/Treino.tsx`). A lista do Bruno, que o celular recusa, está em `src/ListaDoBruno.tsx` |
 | 20 em diante | o mesmo comando, depois de trocar, no `mobile/index.ts`, o `Treino` pelo `AppDeVerdade` |
 | 21 | o mesmo comando: o marcador de truco abre por um botão embaixo da lista. O marcador do Bruno, que soma o que o dedo manda, está em `src/truco/MarcadorDoBruno.tsx` |
@@ -88,7 +89,7 @@ Os testes dizem se a aula passou. Para ver o resultado com os próprios olhos:
 - Na aula 24, só o `avisos/celular.ts` importa o `expo-notifications`, e os testes trocam esse pacote por um falso. O `Avisador` decide se um evento vira aviso, a `Vigia` ouve até cinco partidas suas, e o `ConviteDeAviso` pede a permissão depois que você joga e passa a vez. Com o app no bolso a conexão está fechada, e o aviso local não sai: isso pede o push, que parte do servidor.
 - Na aula 25, você escreve `mobile/src/acessivel/` e muda o tabuleiro, a tela da partida, o marcador e a entrada. O `accessibilityLiveRegion` só funciona no Android; no iPhone, o app pede a fala ao `AccessibilityInfo`. Os testes medem o contraste das cores que você escolher. Eles não ouvem: experimente com o TalkBack ou o VoiceOver num aparelho, com o `TreinoDaFinal`.
 - Na aula 26, você escreve os testes, em `mobile/testes/`. O conferidor roda os seus com o seu app, mede a cobertura e depois roda os mesmos testes em nove versões quebradas do app (`mobile/tests/aula26/quebrados/`): em cada uma, algum teste seu tem de falhar.
-- Na aula 27, o endereço da Arena vem do build: `VITE_ARENA` no site e `EXPO_PUBLIC_ARENA` no celular. Copie `.env.exemplo` para `.env`; o `.env` não vai para o Git.
+- Na aula 27, o endereço da Arena vem do build: `VITE_ARENA` no site e `EXPO_PUBLIC_ARENA` no celular. Copie `.env.exemplo` para `.env`, na raiz; o `.env` não vai para o Git. O teste gera o pacote de verdade e procura nele o que não podia ter ido. Quem publica muda junto a versão do `mobile/app.json` e a do `app/public/versoes.json`.
 
 ## A CI
 

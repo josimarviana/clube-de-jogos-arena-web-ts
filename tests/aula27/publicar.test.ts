@@ -8,6 +8,7 @@ import { join, resolve } from "node:path";
 const RAIZ = resolve(import.meta.dirname, "../..");
 const ENDERECO = "https://arena.exemplo.test/api/v1";
 const SEGREDO = "nao-pode-vazar-27";
+const ENFEITE = "ninguem-usa-esta-27";       // tem VITE_ no nome, mas nenhum código precisa dela
 
 function arquivos(pasta: string, filtro: RegExp): string[] {
   if (!existsSync(pasta)) return [];
@@ -24,22 +25,25 @@ const PERIGOSOS: [string, RegExp][] = [
 ];
 
 describe("o build do site", () => {
-  test("leva o endereço da Arena, e nem o segredo nem o localhost", { timeout: 120_000 }, async () => {
+  test("leva o endereço da Arena, e nem o segredo, nem o seu computador, nem a Arena de mentira", { timeout: 120_000 }, async () => {
     const { build } = await import("vite");
     const saida = mkdtempSync(join(tmpdir(), "dist-"));
     const antes = { ...process.env };
     process.env.VITE_ARENA = ENDERECO;
     process.env.ARENA_JWT_SEGREDO = SEGREDO;
+    process.env.VITE_ENFEITE = ENFEITE;
     try {
       await build({ root: join(RAIZ, "app"), configFile: false, logLevel: "silent", mode: "production",
         build: { outDir: saida, emptyOutDir: true, sourcemap: false } });
     } finally {
-      for (const k of ["VITE_ARENA", "ARENA_JWT_SEGREDO"]) if (antes[k] === undefined) delete process.env[k]; else process.env[k] = antes[k];
+      for (const k of ["VITE_ARENA", "ARENA_JWT_SEGREDO", "VITE_ENFEITE"]) if (antes[k] === undefined) delete process.env[k]; else process.env[k] = antes[k];
     }
     const tudo = arquivos(saida, /\.(js|html|css|json|map)$/).map(f => readFileSync(f, "utf8")).join("\n");
     expect(tudo.includes(ENDERECO)).toBe(true);
     expect(tudo.includes(SEGREDO)).toBe(false);
-    expect(tudo.includes("localhost")).toBe(false);
+    expect(tudo.includes(ENFEITE)).toBe(false);                                       // import.meta.env inteiro leva tudo o que é VITE_
+    expect(tudo.match(/(localhost|127\.0\.0\.1):\d+/g) ?? []).toEqual([]);            // o roteador traz "http://localhost" sem porta, e não o chama
+    expect(tudo.includes("Esse apelido já tem dono")).toBe(false);                    // frase da arena-de-mentira.ts
     for (const [nome, padrao] of PERIGOSOS) expect([nome, padrao.test(tudo)]).toEqual([nome, false]);
   });
   test("o código do site só lê do ambiente o que pode ir para o navegador", () => {
@@ -73,6 +77,13 @@ describe("o app do celular pronto para a loja", () => {
     expect(existsSync(caminho)).toBe(true);
     const eas = JSON.parse(readFileSync(caminho, "utf8"));
     expect(typeof eas.build?.production).toBe("object");
+    const endereco = new URL(eas.build.production.env?.EXPO_PUBLIC_ARENA ?? "http://falta");
+    expect([endereco.protocol, /localhost|^127\.|^10\.|^192\.168\./.test(endereco.hostname)]).toEqual(["https:", false]);
+  });
+  test("o versoes.json do site fala da versão que está no app.json", () => {
+    const publicado = JSON.parse(readFileSync(join(RAIZ, "app/public/versoes.json"), "utf8"));
+    expect(publicado.atual).toBe(app.version);
+    expect(publicado.minima).toMatch(/^\d+\.\d+\.\d+$/);
   });
   test("o código do app só lê do ambiente o que começa com EXPO_PUBLIC_", () => {
     for (const f of arquivos(join(RAIZ, "mobile/src"), /\.tsx?$/)) {

@@ -9,6 +9,8 @@
   },
   "scripts": {
     "dev": "vite app",
+    "build": "vite build app",
+    "previa": "vite preview app",
     "tipos": "tsc --noEmit -p tsconfig.json",
     "teste:node": "node --test \"tests/aula0[1-7]/*.test.ts\"",
     "teste:vitest": "vitest run",

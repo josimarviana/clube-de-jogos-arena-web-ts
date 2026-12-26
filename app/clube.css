@@ -28,6 +28,12 @@ nav[aria-label="Principal"] a, .menu button { min-height: 3rem; padding: .7rem 0
   background: none; color: var(--lilas); text-decoration: none; }
 nav[aria-label="Principal"] a[aria-current="page"] { border-bottom-color: var(--ouro); color: #fff; font-weight: 700; }
 
+/* Quem está no site (aula 27): uma linha clara embaixo da faixa. */
+.conta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .75rem max(1rem, 50% - 30rem); background: #fff; border-bottom: 1px solid var(--lilas); }
+.conta form, .conta label { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.conta p, .conta ul { margin: 0; }
+.conta ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding: 0; list-style: none; }
+
 /* Botões e campos */
 button, input, select { font: inherit; border-radius: 4px; }
 button { min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--anil); background: var(--anil); color: #fff; cursor: pointer; }

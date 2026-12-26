@@ -10,6 +10,8 @@ import type { ReactNode } from "react";
  * com o apelido, ligue-o e monte o cliente do App com o clienteDoApp(). No aoSairDaSessao, volte à TelaDeEntrada.
  * Aula 24: chame prepararAvisos() fora do componente. Ao entrar, abra o Avisador com o notificar, o retirar, a guarda e o
  * apelido, crie a Vigia, passe-a ao clienteDoApp() e entregue os avisos ao App. Ao sair da sessão, pare a vigia.
+ * Aula 27: sem EXPO_PUBLIC_ARENA, lance um erro que diga isso, fora do componente. Ponha tudo dentro da PortaDeVersao, com a versão
+ * de ../app.json, o buscarVersoes() e, no aoAtualizar, o Linking.openURL() com o endereço do site do clube.
  * Aula 22: o AsyncStorage (@react-native-async-storage/async-storage) já tem a forma de uma Guarda. Embrulhe-o com
  * emOrdem(), fora do componente, e passe a guarda ao App.
  */

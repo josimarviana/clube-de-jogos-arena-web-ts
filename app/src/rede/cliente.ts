@@ -35,6 +35,8 @@ export class ClienteArena {
   entrar(apelido: string, senha: string): Promise<void> { throw new Error("aula 12: escreva aqui"); }
   sair(): void { throw new Error("aula 12: escreva aqui"); }
   eu(): Promise<Jogador> { throw new Error("aula 12: escreva aqui"); }
+  /** Aula 27: GET /jogadores/{apelido}, para o perfil de qualquer pessoa. */
+  jogador(apelido: string): Promise<Jogador> { throw new Error("aula 27: escreva aqui"); }
   partidas(pagina?: number): Promise<ResumoDaPartida[]> { throw new Error("aula 12: escreva aqui"); }
   partida(id: string): Promise<Partida> { throw new Error("aula 12: escreva aqui"); }
   criar(nova: NovaPartida): Promise<Partida> { throw new Error("aula 12: escreva aqui"); }
