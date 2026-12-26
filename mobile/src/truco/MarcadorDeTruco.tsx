@@ -28,7 +28,9 @@ export interface PropsDoMarcador {
  * salvarPassos(), depois de cada mudança. Quem salva antes de ler escreve 0 a 0 por cima do placar.
  * Se não der para ler ou para salvar, o marcador continua contando e mostra, com accessibilityRole="alert",
  * "O placar não está sendo guardado neste celular.". Depois de uma leitura que falhou, não salve nada.
- * Aula 25: todo botão tem pelo menos 44 de altura (height ou minHeight) e, se disser a largura, 44 de largura.
+ * Aula 25: todo botão tem pelo menos 48 de altura (height ou minHeight) e, se disser a largura, 48 de largura.
+ * A tela fica num ScrollView. O nome e os pontos de cada dupla são um grupo só (accessible, com accessibilityLabel).
+ * Só o número grande do placar tem maxFontSizeMultiplier, de 1.5 ou mais. O texto do valor é um Anunciado (jaNaTela).
  */
 export function MarcadorDeTruco(props: PropsDoMarcador): ReactNode {
   throw new Error("aula 21: escreva aqui");

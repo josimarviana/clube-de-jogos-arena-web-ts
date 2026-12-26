@@ -17,6 +17,8 @@ export interface PropsDoTabuleiro {
  * A última peça tocada é a que vale. Depois do lance, nenhuma fica escolhida. Casa ocupada não recebe lance.
  * Aula 25: cada casa escura tem accessibilityRole="button", accessibilityLabel "casa 22, peça branca" (ou
  * "casa 18, vazia", "casa 5, dama preta") e accessibilityState={{ selected: true }} na peça escolhida.
+ * A dama tem dentro dela um View testID="coroa-N", com borda; a casa escolhida ganha uma borda. As duas bordas têm
+ * contraste de 3 para 1 com o que está ao lado: os testes medem as cores.
  */
 export function TabuleiroNativo(props: PropsDoTabuleiro): ReactNode {
   throw new Error("aula 20: escreva aqui");

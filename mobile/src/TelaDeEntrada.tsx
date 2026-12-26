@@ -13,6 +13,7 @@ export interface PropsDaEntrada {
  * A culpa nem sempre é da senha: num TypeError ou TempoEsgotado, mostre o mensagemDoErro (aula 11); num ErroDaArena com
  * status de 500 em diante, "A Arena está com problemas. Tente daqui a pouco."
  * Enquanto espera a resposta, o botão fica desligado (accessibilityState={{ disabled: true }}) e não manda de novo.
+ * Aula 25: a tela fica num ScrollView, com keyboardShouldPersistTaps="handled", e o erro é um Anunciado urgente.
  */
 export function TelaDeEntrada(props: PropsDaEntrada): ReactNode {
   throw new Error("aula 23: escreva aqui");

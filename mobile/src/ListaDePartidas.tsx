@@ -19,7 +19,7 @@ export interface PropsDaLista {
  * As cores do clube estão no tema.ts; os testes não olham o estilo.
  * Se carregar mudar, busque de novo; só vale a resposta da última busca (aula 16).
  * Para ver no celular: npx expo start (o index.ts abre o Treino, com partidas de mentira).
- * Aula 25: as linhas e o botão têm pelo menos 44 de altura (height ou minHeight).
+ * Aula 25: as linhas e o botão têm pelo menos 48 de altura (height ou minHeight).
  */
 export function ListaDePartidas(props: PropsDaLista): ReactNode {
   throw new Error("aula 19: escreva aqui");

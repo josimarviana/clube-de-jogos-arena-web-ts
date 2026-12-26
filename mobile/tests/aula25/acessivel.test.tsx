@@ -1,10 +1,10 @@
-// Aula 25: acessibilidade no celular. O leitor de tela lê a casa e a peça; os botões têm 44 pontos.
+// Aula 25: acessibilidade no celular. O leitor de tela lê a casa e a peça; os botões têm 48 pontos.
 import { describe, expect, test } from "@jest/globals";
 import type { ReactElement } from "react";
 import { StyleSheet } from "react-native";
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import type { EstadoDamas } from "../../../contracts/arena.ts";
-import type { Partida } from "../../../contracts/api.ts";
+import type { Evento, Partida } from "../../../contracts/api.ts";
 import { TabuleiroNativo } from "../../src/TabuleiroNativo";
 import { ListaDePartidas } from "../../src/ListaDePartidas";
 import { TelaDaPartida } from "../../src/TelaDaPartida.tsx";
@@ -23,16 +23,16 @@ type Estilo = { height?: unknown; minHeight?: unknown; width?: unknown; minWidth
 const estilo = (el: { props: { style?: unknown } }): Estilo => (StyleSheet.flatten(el.props.style as never) ?? {}) as Estilo;
 const numero = (x: unknown) => (typeof x === "number" ? x : null);
 
-/** Todo botão fora do tabuleiro tem pelo menos 44 de altura e, se disser a largura, 44 de largura. */
+/** Todo botão fora do tabuleiro tem pelo menos 48 de altura e, se disser a largura, 48 de largura. */
 function confereBotoes(onde: string) {
   const botoes = screen.queryAllByRole("button").filter(b => !String(b.props.testID ?? "").startsWith("casa-"));
   expect(botoes.length).toBeGreaterThan(0);
   for (const b of botoes) {
     const s = estilo(b);
     const nome = `${onde}: ${b.props.accessibilityLabel ?? "botão"}`;
-    expect([nome, Math.max(numero(s.minHeight) ?? 0, numero(s.height) ?? 0) >= 44]).toEqual([nome, true]);
+    expect([nome, Math.max(numero(s.minHeight) ?? 0, numero(s.height) ?? 0) >= 48]).toEqual([nome, true]);
     const largura = numero(s.minWidth) ?? numero(s.width);
-    if (largura !== null) expect([nome, largura >= 44]).toEqual([nome, true]);
+    if (largura !== null) expect([nome, largura >= 48]).toEqual([nome, true]);
   }
 }
 /** Ninguém desliga o tamanho de letra que a pessoa escolheu no celular. */
@@ -67,7 +67,7 @@ describe("o leitor de tela no tabuleiro", () => {
   });
 });
 
-describe("botões de 44 pontos e letra do tamanho que a pessoa escolheu", () => {
+describe("botões de 48 pontos e letra do tamanho que a pessoa escolheu", () => {
   const telas: [string, () => ReactElement][] = [
     ["o marcador", () => <MarcadorDeTruco pausa={0} />],
     ["a entrada", () => <TelaDeEntrada entrar={async () => {}} aoEntrar={() => {}} />],
@@ -91,22 +91,24 @@ describe("botões de 44 pontos e letra do tamanho que a pessoa escolheu", () => 
     await fireEvent.press(screen.getByLabelText("Nós: ganhou a mão"));
     confereBotoes("marcador no fim");
   });
+  test("a partida com um lance jogado e a lista aberta", async () => {
+    const p = { ...partida, numero: 2, ultimoEvento: 2 } as Partida;
+    const acompanhar = (_id: string, aoEvento: (e: Evento) => void) => {
+      [[22, 18], [11, 16]].forEach(([de, para], i) => aoEvento({ numero: i + 1, tipo: "lance",
+        lance: { numero: i + 1, assento: i, lance: { jogo: "damas", de, para } } } as unknown as Evento));
+      return () => {};
+    };
+    await render(<TelaDaPartida id="p1" cliente={{ partida: async () => p, jogar: async () => {} }} acompanhar={acompanhar} />);
+    expect(await screen.findByText("2. 11-16")).toBeTruthy();
+    await fireEvent.press(screen.getByText("Lances possíveis: 7"));
+    confereBotoes("a partida com a lista");
+    confereLetra();
+  });
   test("o app com a partida aberta", async () => {
     await render(<App cliente={{ partidas: async () => [partida], partida: async () => partida }} />);
     await fireEvent.press(await screen.findByText("damas: ana x beto"));
     await screen.findByLabelText("Tabuleiro");
     confereBotoes("a partida");
     confereLetra();
-  });
-});
-
-describe("o que muda na tela é anunciado", () => {
-  test("a vez e o resultado da partida", async () => {
-    await render(<TelaDaPartida id="p1" cliente={{ partida: async () => partida }} />);
-    expect((await screen.findByTestId("situacao")).props.accessibilityLiveRegion).toBe("polite");
-  });
-  test("quanto vale a mão no marcador", async () => {
-    await render(<MarcadorDeTruco pausa={0} />);
-    expect(screen.getByTestId("valor").props.accessibilityLiveRegion).toBe("polite");
   });
 });

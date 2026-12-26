@@ -39,6 +39,11 @@ export interface PropsDaTela {
  *  - "Enviando 24-20..."
  *  - "O lance 24-20 ainda não chegou à Arena. Está guardado e vai quando a rede voltar.", com um botão "Enviar agora"
  *  - "O lance 24-20 não valeu: " e o motivo. Depois dele, a pessoa pode jogar outro.
+ * Aula 25: antes do tabuleiro, nesta ordem, um Text testID="ultimo" ("Nenhum lance ainda" ou "Último lance: 11-16"),
+ * a situacao, os avisos e os LancesPossiveis. Todos os textos que mudam são um Anunciado; o erro é urgente.
+ *  - enquanto chegaram menos lances do que partida.numero, não mostre o ultimo: a história não deve ser falada;
+ *  - os LancesPossiveis só para quem joga, até a partida acabar. Fora da sua vez, ou com um lance a caminho ou
+ *    guardado, passe uma lista vazia.
  */
 export function TelaDaPartida(props: PropsDaTela): ReactNode {
   throw new Error("aula 23: escreva aqui");
