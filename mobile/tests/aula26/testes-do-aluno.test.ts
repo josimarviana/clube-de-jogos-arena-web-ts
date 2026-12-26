@@ -1,4 +1,4 @@
-// Aula 26: os seus testes. Este arquivo roda o Jest em mobile/testes/ três vezes:
+// Aula 26: os seus testes. Este arquivo roda o Jest em mobile/testes/ e confere três coisas:
 // 1. com o seu app: tudo tem de passar;
 // 2. a cobertura de TelaDaPartida.tsx e de truco/marcador.ts tem de chegar a 80% das linhas e dos caminhos;
 // 3. com nove versões quebradas do app (pasta quebrados/): em cada uma, algum teste seu tem de falhar.
